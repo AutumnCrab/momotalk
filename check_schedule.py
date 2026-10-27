@@ -9,20 +9,12 @@
 """
 import json
 import os
+import re
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-KEYS = ["shiroko", "hoshino", "serika", "ayane", "nonomi", "kuroko",
-        "aru", "mutsuki", "kayoko", "haruka",
-        "momoi", "midori", "yuzu", "aris", "kei",
-        "hina", "ako", "iori", "chinatsu"]
-NAME_MAP = {
-    "shiroko": "시로코", "hoshino": "호시노", "serika": "세리카",
-    "ayane": "아야네", "nonomi": "노노미", "kuroko": "시로코*테러",
-    "aru": "아루", "mutsuki": "무츠키", "kayoko": "카요코", "haruka": "하루카",
-    "momoi": "모모이", "midori": "미도리", "yuzu": "유즈",
-    "aris": "아리스", "kei": "케이", "hina": "히나", "ako": "아코",
-    "iori": "이오리", "chinatsu": "치나츠",
-}
+from momotalk.student_registry import registered_keys, display_names
+KEYS = registered_keys(BASE)
+NAME_MAP = display_names(BASE)
 
 
 def load_all():
@@ -87,6 +79,14 @@ def _travel_minutes(place_a, place_b, places_registry, travel_data):
     return matrix.get(key1, matrix.get(key2, 30))  # 매트릭스에 없으면 30분(보수적 기본값)
 
 
+def mentions_name(text, name):
+    """Match a name at a token start while allowing Korean particles.
+
+    A short name must not match the tail of an unrelated longer word.
+    """
+    return bool(re.search(r"(?<![\uac00-\ud7a3A-Za-z0-9_])" + re.escape(name), text))
+
+
 def check_schedule_set(data, label=""):
     """주간 스케줄이든 이벤트 스케줄이든 같은 규칙 3개로 검사한다.
     data 는 {학생: {구간키: {시각: entry}}} 형태(구간키 = 요일 또는 day1/day2/day3)."""
@@ -105,7 +105,9 @@ def check_schedule_set(data, label=""):
                 for other, other_name in NAME_MAP.items():
                     if other == me:
                         continue
-                    if other_name not in text:
+                    if other in entry.get("remote_with", []):
+                        continue  # Explicit remote contact is not physical co-presence.
+                    if not mentions_name(text, other_name):
                         continue
                     other_entry = data[other].get(day, {}).get(t)
                     if not other_entry:

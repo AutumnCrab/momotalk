@@ -133,10 +133,12 @@ def get_event_period(event, year):
     return start, start + datetime.timedelta(days=duration - 1)
 
 
-def active_event(date):
+def active_event(date, char_key=None):
     """그 날짜에 진행 중인 이벤트가 있으면 (event, day_index) 를 준다. day_index 는 1부터.
-    없으면 (None, None). 이벤트가 겹치면 먼저 매칭된 것을 쓴다(설계상 겹치지 않게 관리)."""
+    없으면 (None, None). 학생이 지정되면 그 학생의 참가 이벤트만 선택한다. 같은 학생의 이벤트가 겹치면 파일명 순서의 첫 이벤트를 쓴다."""
     for ev in load_events():
+        if char_key is not None and char_key not in (ev.get("participants") or []):
+            continue
         start, end = get_event_period(ev, date.year)
         if start is None:
             continue
@@ -147,7 +149,7 @@ def active_event(date):
 
 def activity_for(char_key, date):
     """그 날짜·그 학생에게 적용할 이벤트 activity 맵. 해당 없으면 None(=평소 스케줄 사용)."""
-    ev, day_idx = active_event(date)
+    ev, day_idx = active_event(date, char_key=char_key)
     if ev is None:
         return None
     if char_key not in (ev.get("participants") or []):
@@ -157,7 +159,7 @@ def activity_for(char_key, date):
 
 def awake_for(char_key, date):
     """그 날짜·그 학생에게 적용할 이벤트 awake 구간. 해당 없으면 None(=평소 awake 사용)."""
-    ev, day_idx = active_event(date)
+    ev, day_idx = active_event(date, char_key=char_key)
     if ev is None:
         return None
     if char_key not in (ev.get("participants") or []):
@@ -165,9 +167,9 @@ def awake_for(char_key, date):
     return (ev.get("awake_override") or {}).get(char_key, {}).get("day%d" % day_idx)
 
 
-def message_window_for(date):
+def message_window_for(date, char_key=None):
     """그 날짜 이벤트의 기념일 톡 허용 시간대 [(시작분, 끝분), ...]. 없으면 None."""
-    ev, _ = active_event(date)
+    ev, _ = active_event(date, char_key=char_key)
     if ev is None:
         return None
     windows = ev.get("event_message_window")
@@ -187,7 +189,7 @@ def message_window_for(date):
 
 def event_note_for(char_key, date):
     """지금이 특별기간이라는 걸 모델에게 알려줄 안내문. 해당 없으면 ""."""
-    ev, day_idx = active_event(date)
+    ev, day_idx = active_event(date, char_key=char_key)
     if ev is None or char_key not in (ev.get("participants") or []):
         return ""
     total = int((ev.get("trigger") or {}).get("duration_days") or 1)

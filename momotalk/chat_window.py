@@ -336,7 +336,8 @@ class ChatWindow(QWidget):
         self.store = store
         self.unread = unread if unread is not None else {}
         self.birthday_keys = birthday_keys or set()   # 오늘 생일인 학생 key 집합(정적, 하루 단위)
-        self.selected_key = characters[0]["key"] if characters else None
+        order = self._message_order()
+        self.selected_key = order[0]["key"] if order else None
         self._profile_key = None   # '학생' 탭에서 지금 프로필로 열려 있는 키(채팅 선택과 별개)
         self.mode = "message"
         self._typing_key = None
@@ -541,7 +542,7 @@ class ChatWindow(QWidget):
     def _build_friend_page(self):
         page, v = self._list_scaffold("학생 (%d)" % len(self.characters), theme.FRIEND_BG)
         for ch in self.characters:
-            v.addWidget(self._char_row(ch, ch.get("intro") or "소개글 없음",
+            v.addWidget(self._char_row(ch, ch.get("intro") or "",
                                        self._friend_rows, show_status=True,
                                        on_click=self._show_profile_card))
         v.addStretch(1)
@@ -840,9 +841,8 @@ class ChatWindow(QWidget):
         self._resort_msg_list()
         QTimer.singleShot(0, self._scroll_to_bottom)
 
-    def _resort_msg_list(self):
-        """'메시지' 탭 목록을 최근 대화(마지막 메시지 시각)가 최신인 순으로 맨 위부터 정렬.
-        아직 대화가 없는 학생은 캐릭터 등록 순서 그대로 맨 아래에 남는다."""
+    def _message_order(self):
+        """초기 선택과 메시지 목록에 같은 최근 대화순을 사용한다."""
         def last_ts(key):
             msgs = self.store.get(key, [])
             if not msgs:
@@ -850,7 +850,12 @@ class ChatWindow(QWidget):
             entry = msgs[-1]
             return entry[2] if len(entry) > 2 else ""
 
-        order = sorted(self.characters, key=lambda c: last_ts(c["key"]), reverse=True)
+        return sorted(self.characters, key=lambda c: last_ts(c["key"]), reverse=True)
+
+    def _resort_msg_list(self):
+        """'메시지' 탭 목록을 최근 대화(마지막 메시지 시각)가 최신인 순으로 맨 위부터 정렬.
+        아직 대화가 없는 학생은 캐릭터 등록 순서 그대로 맨 아래에 남는다."""
+        order = self._message_order()
         for i, c in enumerate(order):
             row = self._msg_rows.get(c["key"])
             if row is not None:

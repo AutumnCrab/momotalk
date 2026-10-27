@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "active": false,
+  "note": "이 폴더는 event_loader가 읽지 않는다. 사용자 검토 전에는 data/events로 이동하지 않는다.",
+  "candidates": [
+    {
+      "id": "game_room_maintenance_candidate",
+      "status": "proposal_not_active",
+      "simulation_name": "게임개발부 부실 정리와 작품 점검일",
+      "group": "game_development",
+      "suggested_months": [
+        2,
+        8
+      ],
+      "occurrences_per_year": 1,
+      "duration_days": 1,
+      "participants": [
+        "momoi",
+        "midori",
+        "yuzu",
+        "aris",
+        "kei"
+      ],
+      "basis": {
+        "official_theme": "게임개발부 부실 청소",
+        "official_source": "https://bluearchive.jp/news/newsJump/636",
+        "publication_date": "2026-02-17",
+        "limitations": "공식 공지는 이벤트 스토리가 없다고 명시한다. 세부 성격/대화를 공식 스토리로 추출하지 않았다. 케이 참여와 연 1회 반복은 앱의 시뮬레이션 선택이다."
+      },
+      "simulation_changes": [
+        "오전의 평소 수업/개인 일정을 부실 정리로 대체하는 후보. 휴일에 배치한다.",
+        "유즈는 정리 순서 조율, 모모이·미도리는 자료/게임 정리, 아리스·케이는 장비 점검에 참여하는 시뮬레이션 역할.",
+        "오후에는 짧은 공동 테스트 후 각자 평소 휴식으로 복귀. 전 시간을 바쁜 W로 만들지 않는다.",
+        "수면/awake는 당일 활동과 함께 검증하고, 확정 전에는 기존 주간 일정에 영향을 주지 않는다."
+      ],
+      "approval_needed": [
+        "행사 채택 여부",
+        "최종 월과 기간",
+        "케이 참여 범위",
+        "시각별 공동 place/with와 awake"
+      ]
+    },
+    {
+      "id": "prefect_training_rest_candidate",
+      "status": "proposal_not_active",
+      "simulation_name": "선도부 하계 합동 훈련과 휴식일",
+      "group": "prefect_team",
+      "suggested_months": [
+        7,
+        8
+      ],
+      "occurrences_per_year": 1,
+      "duration_days": 2,
+      "participants": [
+        "hina",
+        "ako",
+        "iori",
+        "chinatsu"
+      ],
+      "basis": {
+        "official_theme": "히나 위원장의 여름휴가 및 선도부 여름 합숙 훈련",
+        "official_source": "https://bluearchive.jp/news/newsJump/241",
+        "publication_date": "2022-09-06",
+        "limitations": "공식 복각 안내에 여름 합숙 훈련 미니게임이 나온다. 아래 연간 날짜·기간·역할은 사건 원문 재현이 아니라 시뮬레이션 후보다."
+      },
+      "simulation_changes": [
+        "1일차 오전은 합동 훈련 준비, 오후는 훈련과 안전 점검. 실제 바쁜 훈련에만 W를 적용하는 후보.",
+        "히나는 지휘, 아코는 행정/진행, 이오리는 현장 훈련, 치나츠는 의료 지원을 맡는 시뮬레이션 역할.",
+        "2일차에는 정리와 충분한 휴식을 배치해 업무만 반복하는 행사와 구분.",
+        "기존 아비도스 여름휴가와 달력상 겹쳐도 참가 그룹별 이벤트 선택이 가능하다. 같은 학생의 행사 중복은 별도 승인 시 피한다."
+      ],
+      "approval_needed": [
+        "행사 채택 여부",
+        "최종 장소와 시각별 일정",
+        "평소 당직 대체 범위",
+        "공동 place/with와 수면 검증"
+      ]
+    }
+  ]
+}

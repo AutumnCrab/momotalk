@@ -38,7 +38,7 @@ from momotalk.data_loader import load_characters
 from momotalk.scheduler import Scheduler
 from momotalk.icon_widget import MomoTalkIcon
 from momotalk.chat_window import ChatWindow
-from momotalk.gemini_client import GeminiWorker, load_config
+from momotalk.gemini_client import GeminiWorker, load_config, correct_student_messages
 from momotalk.openai_client import OpenAIWorker
 from momotalk.student_state import StudentStateMachine
 from momotalk import autostart
@@ -507,6 +507,7 @@ class MomoApp:
 
 
     def on_message(self, char_key, messages, reason="unknown"):
+        messages = correct_student_messages(char_key, messages)
         # 어떤 경로로든(선톡/기상답장/기념일 등이 겹치는 등) 방금 배달한 것과 완전히 같은
         # 메시지 묶음이 짧은 시간 안에 다시 들어오면 중복으로 보고 무시한다.
         now_ts = time.time()

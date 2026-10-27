@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "active": false,
+  "note": "승인 전 비활성 후보. 현재 학생 추가로 활성화되지 않는다.",
+  "candidates": [
+    {
+      "id": "tea_party_summer_break_candidate",
+      "status": "proposal_not_active",
+      "simulation_name": "티파티의 짧은 여름 휴식",
+      "group": "tea_party",
+      "suggested_months": [
+        7,
+        8
+      ],
+      "occurrences_per_year": 1,
+      "duration_days": 2,
+      "participants": [
+        "mika",
+        "seia",
+        "nagisa"
+      ],
+      "basis": {
+        "official_theme": "夏空のやくそく의 티파티 공동 휴가",
+        "official_source": "https://bluearchive.jp/news/newsJump/571",
+        "limitations": "공식은 휴가 테마만. 연간 반복·정밀 날짜·2일 일정·장소와 역할은 앱용 제안이며 원작 일정이 아니다."
+      },
+      "simulation_changes": [
+        "평소 수업·업무를 일시적으로 쉬고 세 학생의 이동·숙소·해변 휴식 시각을 함께 설계한다.",
+        "미카는 함께 할 놀이를 제안하고, 세이아는 새로운 경험을 선택하고, 나기사는 준비 뒤 자신도 충분히 쉰다. 역할을 매 시각 고정하지 않는다.",
+        "우천 시 실내 휴식과 독서·놀이로 함께 옮기되 이동 및 수면 시간도 맞춘다."
+      ],
+      "approval_needed": [
+        "실제 채택과 날짜",
+        "출발·도착·숙소 구역의 구체적 장소",
+        "전체 activity/awake와 기존 사건 중복 검사"
+      ]
+    },
+    {
+      "id": "tea_party_garden_afternoon_candidate",
+      "status": "proposal_not_active",
+      "simulation_name": "정원에서 보내는 작은 휴일",
+      "group": "tea_party",
+      "suggested_months": [
+        4,
+        10
+      ],
+      "occurrences_per_year": 1,
+      "duration_days": 1,
+      "participants": [
+        "mika",
+        "seia",
+        "nagisa"
+      ],
+      "basis": {
+        "official_theme": "정원 관리·독서·수다라는 프로필 취미의 조합; 동일한 이름의 공식 행사는 없음",
+        "source_ids": [
+          "mika_profile",
+          "seia_profile",
+          "nagisa_profile"
+        ],
+        "limitations": "행사명·월·연간 반복·당일 역할 모두 순수한 생활 시뮬레이션 제안."
+      },
+      "simulation_changes": [
+        "주간의 짧은 차 시간을 휴일 오후의 준비·산책·휴식으로 확장하는 후보.",
+        "미카에게 행정 결재나 파벌 대표 업무를 새로 부여하지 않는다.",
+        "실내 우천 대체와 각자 귀가 후 생활 복귀를 함께 작성한다."
+      ],
+      "approval_needed": [
+        "행사 필요 여부",
+        "구체적 날짜와 장소",
+        "시각별 동행·날씨 대체·수면 검증"
+      ]
+    }
+  ]
+}

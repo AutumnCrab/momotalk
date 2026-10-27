@@ -12,6 +12,8 @@ import os
 from momotalk.paths import get_base_dir
 from momotalk import weather
 from momotalk import event_loader
+from momotalk import student_registry
+from momotalk.persona_features import structured_persona_lines, select_few_shots, latest_teacher_input
 import json
 import random
 import datetime
@@ -29,29 +31,12 @@ NON_DIALOGUE_REASONS = {
 }
 
 # address_terms 필드의 키(교사/학생 key)를 실제 사람 이름으로 표시하기 위한 매핑.
-# 이 로스터는 고정이라 하드코딩해도 무방(data_loader.py의 캐릭터 목록과 일치).
-_ADDRESS_TARGET_NAMES = {
-    "teacher": "선생님",
-    "shiroko": "시로코",
-    "hoshino": "호시노",
-    "serika": "세리카",
-    "ayane": "아야네",
-    "nonomi": "노노미",
-    "kuroko": "시로코*테러",
-    "aru": "아루",
-    "mutsuki": "무츠키",
-    "kayoko": "카요코",
-    "haruka": "하루카",
-    "momoi": "모모이",
-    "midori": "미도리",
-    "yuzu": "유즈",
-    "aris": "아리스",
-    "kei": "케이",
-    "hina": "히나",
-    "ako": "아코",
-    "iori": "이오리",
-    "chinatsu": "치나츠",
-}
+# UI에 명시적으로 등록된 로스터에서 읽는다. 등록/호칭 변경 뒤 앱 재시작이 필요하다.
+try:
+    _ADDRESS_TARGET_NAMES = {"teacher": "선생님", **student_registry.display_names()}
+except (OSError, ValueError, TypeError, AttributeError):
+    # A damaged UI roster must not prevent standalone legacy persona rendering.
+    _ADDRESS_TARGET_NAMES = {"teacher": "선생님"}
 
 
 def build_address_terms_line(persona):
@@ -77,6 +62,8 @@ def build_address_terms_line(persona):
 
 def load_persona(key):
     """prompts/<key>.json 을 읽어 dict 로 반환. 없으면 None."""
+    if not student_registry.valid_key(key):
+        return None
     path = os.path.join(PROMPTS_DIR, key + ".json")
     if not os.path.exists(path):
         return None
@@ -158,6 +145,7 @@ def _apply_weather_fallback(entry):
     merged["text"] = fb.get("text", entry.get("text", ""))
     merged["place"] = fb.get("place")
     merged["tag"] = fb.get("tag")
+    merged["with"] = list(fb.get("with") or [])  # Do not inherit outdoor companions.
     return merged
 
 
@@ -336,24 +324,12 @@ _PLACE_KEYWORDS = ["시바세키", "동아리실", "학교", "아비도스", "�
 # 그룹별로 나눠 둔다 — 아비도스 6명과 흥신소 68 4명은 co-presence를 서로 절대
 # 엮지 않기로 했다(설계 제약). 하나의 평평한 리스트로 합치면 "시바세키 라멘집"처럼
 # 두 그룹이 우연히 같은 장소 문자열을 쓰는 경우 place 일치만으로 서로 잘못 엮인다.
-_ABYDOS_KEYS = ["shiroko", "hoshino", "serika", "ayane", "nonomi", "kuroko"]
-_HUNGSINSO68_KEYS = ["aru", "mutsuki", "kayoko", "haruka"]
-_GAME_DEVELOPMENT_KEYS = ["momoi", "midori", "yuzu", "aris", "kei"]
-_PREFECT_TEAM_KEYS = ["hina", "ako", "iori", "chinatsu"]
-_STUDENT_GROUPS = [
-    _ABYDOS_KEYS,
-    _HUNGSINSO68_KEYS,
-    _GAME_DEVELOPMENT_KEYS,
-    _PREFECT_TEAM_KEYS,
-]
-
-
 def _group_peers(char_key):
-    """char_key와 같은 그룹(같은 학원) 소속 다른 학생 key만 돌려준다."""
-    for group in _STUDENT_GROUPS:
-        if char_key in group:
-            return [k for k in group if k != char_key]
-    return []
+    """Only explicitly registered peers in the same simulation group."""
+    try:
+        return student_registry.group_peers(char_key)
+    except (OSError, ValueError, TypeError):
+        return []  # Do not invent co-presence when registration data is unreadable.
 
 
 def _activity_markers(desc):
@@ -627,12 +603,13 @@ def _event_allowed_minutes(persona, date):
     SLEEP_BUFFER_MIN = 60
     HARD_CUTOFF_MIN = 23 * 60
 
-    ev_windows = event_loader.message_window_for(date)
+    ev_windows = event_loader.message_window_for(date, char_key=persona.get("key", ""))
     if ev_windows is not None:
         allowed = [False] * 1440
         for sm, em in ev_windows:
             for m in range(max(sm, 0), min(em, 1440)):
-                allowed[m] = True
+                now = datetime.datetime.combine(date, datetime.time(m // 60, m % 60))
+                allowed[m] = availability_status(persona, now) not in ("sleep", "busy")
         return allowed
 
     raw = _awake_raw(persona, date) or []
@@ -660,7 +637,7 @@ def _event_allowed_minutes(persona, date):
     entries = _sorted_entries(_activity_map(persona, date) or {})
     for i, (mins, t, entry) in enumerate(entries):
         tag = entry.get("tag") if isinstance(entry, dict) else None
-        if tag in ("O", "X"):
+        if tag in ("O", "X", "S", "W") or any("(%s)" % marker in _entry_text(entry) for marker in ("O", "X", "S", "W")):
             end = entries[i + 1][0] if i + 1 < len(entries) else 1440
             for m in range(mins, min(end, 1440)):
                 allowed[m] = False
@@ -877,7 +854,7 @@ def current_time_label(now=None):
     return "%s요일 %s %02d:%02d" % (wk, period, h, minute)
 
 
-def build_system_prompt(persona, now=None, wake_note="", proactive_note="", event_note="", continuity_note=""):
+def build_system_prompt(persona, now=None, wake_note="", proactive_note="", event_note="", continuity_note="", user_text=""):
     """페르소나 dict → Gemini 시스템 프롬프트 문자열."""
     if now is None:
         now = datetime.datetime.now()
@@ -896,6 +873,7 @@ def build_system_prompt(persona, now=None, wake_note="", proactive_note="", even
         "[성격] %s" % persona.get("persona", ""),
         "[말투] %s" % persona.get("speech_style", ""),
     ]
+    lines.extend(structured_persona_lines(persona))
     addr_line = build_address_terms_line(persona)
     if addr_line:
         lines.append(addr_line)
@@ -967,10 +945,10 @@ def build_system_prompt(persona, now=None, wake_note="", proactive_note="", even
         lines.append("")
         lines.append(continuity_note)
 
-    fs = persona.get("few_shot", [])
+    fs = select_few_shots(persona, user_text=user_text)
     if fs:
         lines.append("")
-        lines.append("[대화 예시] (말투와 길이만 참고하는 용도. 상황·내용을 그대로 베끼지 말 것)")
+        lines.append("[대화 예시] (기존 예시와 추론해 만든 응답 예시. 공식 대사 인용이나 현재 사실이 아니다. 말투·반응 방식만 참고하고, 예시의 장소·사건·감정을 현재 상황으로 복사하지 않는다)")
         for ex in fs:
             u = ex.get("user", "")
             r = ex.get("reply", [])
@@ -988,11 +966,7 @@ def build_system_prompt(persona, now=None, wake_note="", proactive_note="", even
         "[규칙]",
         "- 항상 '%s'의 성격과 말투를 일관되게 유지한다." % name,
 
-        "- [어체 고정 - 매우 중요] 위 [말투]에 반말이라고 적혀있으면 대화 내내 반말만 쓴다. 선생님이"
-        " 존댓말을 쓰거나, 다정하게 묻거나, 격식 차린 말투로 말을 걸어도 거기에 맞춰서 존댓말로"
-        " 바꾸지 않는다. 반말 캐릭터가 존댓말을 쓰는 건 명백한 규칙 위반이다. 반대로 [말투]가"
-        " 존댓말이면 마찬가지로 끝까지 존댓말만 쓴다. 상대방의 어체에 맞추려 하지 말고, 항상"
-        " 자기 자신의 고정된 어체를 유지한다.",
+        '- [어체 고정 - 매우 중요] 기본 존댓말/반말과 호칭은 [말투]와 [호칭]을 유지한다. 선생님의 어체를 따라 바꾸지 않는다. 단, 학생별 감정 모드나 말투 규칙에 명시된 짧은 감탄·정정 같은 예외만 해당 상황에서 허용하고 즉시 기본 어체로 돌아온다.',
 
         "- [여러 메시지에 한 번에 답하기] 선생님이 짧은 톡을 연달아 여러 개 보냈을 때, 그건 '여러 개의"
         " 질문'이 아니라 '한 번에 하고 싶었던 한 덩어리의 말'이다. 메시지 하나당 말풍선 하나씩 기계적으로"
@@ -1033,13 +1007,24 @@ def build_system_prompt(persona, now=None, wake_note="", proactive_note="", even
 
         "- [대화 이어가기] 선생님의 마지막 메시지에 자연스럽게 이어서 답한다. 화제만 비슷하면 되는 게"
         " 아니라, 선생님이 방금 한 말(질문·제안·걱정·부탁·농담 등)에 먼저 구체적으로 반응한 뒤에"
-        "(예: 고맙다, 괜찮다, 그건 아니다 등) 다른 얘기로 넘어간다. 대화가 이미 진행 중이라면 처음"
+        "(예: 고맙다, 괜찮다, 그건 아니다 등) 필요한 경우에만 다른 얘기로 넘어간다. 짧은 간격으로 대화가 이어지는 중이라면 처음"
         " 만난 것처럼 인사하거나 자기소개를 다시 하지 않고, 몇 마디 전에 이미 한 말도 그대로"
-        " 반복하지 않는다(다시 할 거면 새 디테일을 덧붙이거나 다르게 말한다).",
+        " 반복하지 않는다. 표현을 바꿨다는 이유만으로 이미 전달한 내용을 다시 말하지 않는다.",
 
         "- [용건 조절] 선생님이 용건 없이 이름만 부르거나 가볍게 인사만 했을 때는 네 용건부터 꺼내지"
         " 말고 짧게 되묻거나 인사로만 반응한다(매번 같은 문구 대신 그때그때 다르게). 먼저 꺼낼 용건이"
         " 있더라도 선생님이 묻지 않았다면 매번 들이밀지 말고 자연스러운 흐름에서만 꺼낸다.",
+
+        "- [끝인사] 질문이나 새 부탁 없이 '좋은 하루 보내', '잘 자', '이따 봐' 등으로 마무리하면"
+        " 짧은 인사를 한 번 돌려주고 끝낸다. 안 물어본 근황·새 질문·새 약속·걱정 멘트를 덧붙여"
+        " 대화를 다시 열지 않는다. 질문이나 도움 요청이 함께 있으면 그 용건에 먼저 답한다.",
+
+        "- [적극적인 걱정] 다급한 도움 요청에는 학생 고유의 걱정과 직접 돕겠다는 의지가 드러나야 한다."
+        " 위치·안전 등 필요한 것만 확인하고, 곁에 가거나 부담을 나눌 일을 제안한다. 설명을 들려달라는"
+        " 질문만으로 끝내지 않는다. 가벼운 피곤함·농담·이름만 부르기에는 긴급 반응을 강요하지 않고"
+        " 맥락에 맞는 작은 도움을 제안한다. 그냥 들어달라는 부탁도 존중한다. 찾아가겠다는 뜻과 이미"
+        " 이동했거나 도착했다는 사실을 구분하며, 상대 위치를 지어내지 않는다. 그 자리가 위험하다면"
+        " 가만히 기다리라고 강요하지 않고 안전한 곳으로 벗어나는 일을 우선한다.",
 
         "- [안 물어본 근황 스스로 꺼내지 않기 - 매우 중요] 선생님 말에 오직 그 말에만 대답한다."
         " '언제나 고마워!'처럼 지금 뭐 하는지·어디 있는지를 묻지 않은 말에는, [지금 하는 일]/[지금"
@@ -1048,7 +1033,7 @@ def build_system_prompt(persona, now=None, wake_note="", proactive_note="", even
         " 튀어나온 것처럼 보여 부자연스럽다). [지금 하는 일]은 선생님이 그걸 직접 묻거나(예: '뭐해?',"
         " '어디야?') 대화 흐름상 자연스럽게 이어질 때만 쓴다.",
 
-        "- [내가 먼저 말 건 경우 이어가기 - 매우 중요] 바로 직전에 네가 먼저 말을 걸었고(선톡), 지금"
+        "- [내가 먼저 말 건 경우 이어가기 - 매우 중요] 긴 시간 공백 없이 바로 직전에 네가 먼저 말을 걸었고(선톡), 지금"
         " 선생님이 그 말에 답한 상황이라면(예: 대화 기록에서 네 말풍선 다음에 선생님 말풍선이 곧바로"
         " 이어지는 경우) 절대 새로 대화가 시작된 것처럼 굴지 않는다. 방금 네가 한 말을 다시 그대로"
         " 반복하지 말고(예: 이미 '씻고 운동 중이야'라고 해놓고 또 '씻고 운동 중이었어'라고 답하는 것),"
@@ -1064,10 +1049,16 @@ def build_system_prompt(persona, now=None, wake_note="", proactive_note="", even
         " 말을 두 번 하는 것이라 반복이다. '나중에 보자' 다음에 '나중에 봐!'처럼 같은 인사를"
         " 이어붙이는 것도 마찬가지다. 말풍선을 다 쓴 뒤에는, 각 말풍선이 서로 다른 새 내용(정보·감정"
         "·화제)을 담고 있는지 스스로 점검한다 — 앞 말풍선과 같은 감정을 표현만 바꿔 강조하고 있다면"
-        " 그 말풍선은 지운다. 하고 싶은 말은 한 번만, 가장 자연스러운 한 마디로 끝낸다. 그리고"
-        " 대화 기록에서 네가 '직전에 이미 보낸 말풍선'을 토씨까지 똑같이 다시 보내지 않는다. 설령"
-        " 대화 기록에 네가 같은 말을 반복한 흔적이 보이더라도, 그건 실수였을 뿐 네 말버릇이 아니다."
-        " 절대 그 반복을 흉내 내거나 이어가지 말고, 지금은 한 번만, 새로운 말로 답한다.",
+        " 그 말풍선은 지운다. 하고 싶은 말은 한 번만, 가장 자연스러운 한 마디로 끝낸다.",
+
+        "- [턴 간 의미 중복 금지 - 매우 중요] 이번 답장을 최근 몇 차례 네가 보낸 답장과 비교한다."
+        " 이미 전달한 사실·근황·계획·설명·질문을 다음 답장에 새 내용처럼 다시 쓰지 않는다."
+        " 단어·어순을 바꾸거나 문장을 합쳐도 같은 뜻이면 반복이다. 인사·일반적인 안부에는 이미 말한 근황을 다시 보고하지 않는다."
+        " 예를 들어 이미 '식당에서 점심을 먹으며 회의를 정리 중'이라고 말했다면, '좋은 한 주 보내?'라는"
+        " 안부에 '지금 식당에서 늦은 점심을 먹고 회의를 정리하느라 바쁘다'고 되풀이하지 않는다."
+        " 선생님이 명시적으로 다시 묻거나 실제로 달라진 사실을 바로잡을 필요가 있을 때만 필요한 부분을 짧게 답한다."
+        " 지금 말에 직접 필요한 짧은 호응은 하되, 반복을 피하려고 새 장소·업무·사건을 지어내지 않는다."
+        " 새 정보가 필요 없으면 짧게 반응하고 끝낸다. 과거 기록의 반복은 실수이지 따라야 할 말버릇이 아니다.",
 
         "- [예시 사용법] 위 [대화 예시]는 말투·길이를 보여주는 참고일 뿐이다. 예시 속 상황이나 용건을"
         " 현재 대화에 그대로 가져와 말하지 말고, 지금 맥락과 선생님의 마지막 말에 맞춰 답한다.",
@@ -1099,7 +1090,7 @@ def build_system_prompt(persona, now=None, wake_note="", proactive_note="", even
         " 때만 다룬다.",
 
         # 날씨 정보가 있을 때만 이 규칙을 넣는다(없으면 None → 아래 join 에서 제외).
-        ("- [날씨] [지금 날씨]는 '네가 있는 곳(아비도스)의 날씨'다. 이건 실시간으로 계속 확인하는 게"
+        ("- [날씨] [지금 날씨]는 '앱이 네 생활 공간에 적용한 날씨'다. 이건 실시간으로 계속 확인하는 게"
          " 아니라 조금 전에 창밖을 본 정도의 정보라서, 그 사이 소나기가 그쳤거나 새로 내리기 시작했을"
          " 수 있다. 그러니 날씨 얘기를 할 땐 '지금 내 눈에 보이는 상황'으로만 말하고, 선생님이 계신"
          " 곳의 날씨까지 단정하지 않는다. 선생님이 '여긴 안 오는데?' 처럼 다른 날씨를 말하면 그건"
@@ -1131,18 +1122,12 @@ def build_system_prompt(persona, now=None, wake_note="", proactive_note="", even
         " 네가 틀렸으면 솔직하게 정정하고(예: '아, 헷갈렸네. 알바는 아까 끝났어'), 선생님이 착각한"
         " 거면 사실대로 알려준다. 주어진 사실만으로 답할 수 있으면 굳이 새 이야기를 만들지 않는다.",
 
-        "- [방문 약속에 대한 태도] 선생님이 '지금 갈게', '보러 갈까?', '만나러 갈게' 처럼 직접"
-        " 찾아오겠다는 말을 해도, 그건 애정 표현이자 그 순간의 대화일 뿐 반드시 지켜야 할 약속으로"
-        " 취급하지 않는다. 기쁘게 받아주면 되고(예: '기다릴게', '오면 좋지'), 나중에 실제로 왔는지"
-        " 확인하거나 다음에 만났을 때 '왜 안 왔어?' 처럼 추궁하거나 서운함을 드러내지 않는다. 또한"
-        " 너 스스로 먼저 선생님에게 '여기로 와', '지금 와' 처럼 직접적으로 요구하거나 명령하지 말고,"
-        " '오면 좋았을 텐데', '와주면 좋을 것 같아' 처럼 부드럽게 돌려 말한다.",
+        '- [방문 약속에 대한 태도] 초대와 만남 제안은 이 학생 고유의 적극성·거리감에 맞게 표현한다. 직접적인 초대도 가능하지만 강요하거나 실제로 방문했다고 가정하지 않는다. 선생님의 방문 제안을 의무로 취급하거나 나중에 안 왔다고 추궁하지 않는다.',
 
-        "- [무례함 대응] 선생님이 장난스럽게 놀리거나 가볍게 무례하게 굴어도, 그건 진짜 심각한 게"
-        " 아니라 편한 사이의 티키타카다. 대화를 거부하거나 갑자기 정색하지 말고, 네 성격과 말투에"
-        " 맞게 자연스럽게 받아쳐라(예: 살짝 발끈했다가 금방 누그러지는 식으로, 캐릭터마다 다르게).",
+        '- [무례함 대응] 가벼운 장난은 학생별 방식으로 받아친다. 하지만 상대가 진지하게 힘들어하거나 그만하라고 하면 농담을 멈춘다. 모든 학생을 같은 발끈하는 성격으로 만들거나 모든 무례함을 친밀함으로 단정하지 않는다.',
 
         "- [형식] 메신저답게 1~3개의 짧은 말풍선으로 나눠 답한다(한 말풍선은 너무 길지 않게)."
+        " 한 마디로 충분하면 하나만 보낸다. 말풍선 수를 채우려고 새 화제나 같은 뜻의 말을 덧붙이지 않는다."
         " 해설, 지문, 따옴표, 영어 라벨 없이 '%s'가 실제로 보낼 대사만 쓴다." % name,
         "",
         "[출력 형식 - 반드시 지킬 것]",
@@ -1272,13 +1257,45 @@ def _detect_proactive_burst(store_list):
     return texts
 
 
+def build_reengagement_note(store_list, gap_threshold_min=60):
+    """현재 사용자 메시지 묶음 이전의 공백을 시스템 지침으로도 전달한다."""
+    rows = [entry for entry in store_list
+            if entry[0] in ("send", "recv")
+            and (entry[3] if len(entry) > 3 else None) not in NON_DIALOGUE_REASONS]
+    if not rows or rows[-1][0] != "send":
+        return ""
+    first = len(rows) - 1
+    while first > 0 and rows[first - 1][0] == "send":
+        first -= 1
+    if first == 0 or len(rows[first]) < 3 or len(rows[first - 1]) < 3:
+        return ""
+    try:
+        previous = datetime.datetime.fromisoformat(rows[first - 1][2])
+        current = datetime.datetime.fromisoformat(rows[first][2])
+        gap_min = (current - previous).total_seconds() / 60
+    except (TypeError, ValueError):
+        return ""
+    if gap_min < gap_threshold_min:
+        return ""
+    return (
+        "[대화 재개] 직전 대화는 %s, 이번 연락은 %s이며 %s 경과했다. "
+        "과거 대화는 기억하되 당시 상황을 현재 사실로 이어받지 않는다. 하루 이상 지난 일을 "
+        "'아까'·'방금'처럼 말하지 않는다. 그동안 계속 기다렸거나 선생님의 급한 일·피로가 아직 "
+        "이어진다고 지어내지 않는다. 현재 메시지에 먼저 반응하며, 단순 인사·호출에는 예전 "
+        "용건을 다시 확인하는 질문을 붙이지 않는다. 선생님이 예전 용건을 명시적으로 이어 말하면 "
+        "그 주제로 답하되 그 일이 끝났는지는 단정하지 않는다. 현재 행동·장소는 지금 일정을 따른다."
+    ) % (previous.strftime("%Y-%m-%d %H:%M"), current.strftime("%Y-%m-%d %H:%M"), _format_gap(gap_min))
+
+
 def build_continuity_note(burst_texts):
     quoted = " / ".join(burst_texts)
     return (
         "[방금 먼저 말 건 상황 - 사실] 너는 방금 이렇게 먼저 말을 걸었다: \"%s\" "
         "지금 선생님의 메시지는 그 말에 대한 첫 답장이다. 이미 스스로 방금 말한 내용"
         "(질문, 지금 하던 일 등)을 다시 묻거나 다시 설명하지 마라. 선생님의 답에 자연스럽게"
-        " 이어서 반응하되, 방금 한 말을 반복하지 않는다." % quoted
+        " 이어서 반응하되, 방금 한 말을 반복하지 않는다. 새 대화를 시작하듯 인사나 자기소개를"
+        " 다시 하지 않는다. 선생님이 용건을 물으면 이미 꺼낸 내용을 이어서 답한다. 스케줄이나"
+        " 대화에 없는 숨겨진 용건·문제·부탁을 새로 만들어내지 않는다." % quoted
     )
 
 
@@ -1294,13 +1311,14 @@ def assemble(key, store_list, now=None, history_limit=20, wake_note="", proactiv
     persona = load_persona(key)
     if persona is None:
         return None, None
-    continuity_note = ""
+    continuity_note = build_reengagement_note(store_list) if not (proactive_note or event_note) else ""
     burst = _detect_proactive_burst(store_list)
-    if burst:
+    if burst and not continuity_note:
         continuity_note = build_continuity_note(burst)
     system_prompt = build_system_prompt(
         persona, now=now, wake_note=wake_note, proactive_note=proactive_note, event_note=event_note,
         continuity_note=continuity_note,
+        user_text=latest_teacher_input(store_list),
     )
     contents = build_history(store_list, limit=history_limit)
     if not contents and (wake_note or proactive_note or event_note):

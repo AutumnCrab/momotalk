@@ -26,6 +26,31 @@ DEFAULT_MODEL = "gemini-3.1-flash-lite"
 DEFAULT_OPENAI_MODEL = "gpt-4o-mini"
 
 
+_SURPRISE_EXPRESSIONS = {
+    "ako": "앗", "aris": "앗", "aru": "어", "ayane": "앗",
+    "chinatsu": "아", "haruka": "아", "hina": "어", "hoshino": "어",
+    "iori": "뭐야", "kayoko": "아", "kei": "앗", "koyuki": "앗",
+    "kuroko": "아", "midori": "앗", "mika": "어라", "momoi": "어",
+    "mutsuki": "어", "rio": "아", "seia": "아", "serika": "뭐야",
+    "shiroko": "아", "yuuka": "앗", "yuzu": "아",
+}
+_FORBIDDEN_SURPRISE = re.compile(r"(?<!\w)(?:어(,\s*))?어머(?:나|머)?(?!\w)")
+
+
+def correct_student_messages(char_key, messages):
+    """금지 감탄사만 로컬 교정한다. 어머니·어머님 등 단어와 예외 학생은 보존한다."""
+    replacement = _SURPRISE_EXPRESSIONS.get(char_key)
+    if replacement is None:
+        return messages
+
+    def replace(match):
+        if match.group(1) and char_key in ("serika", "iori"):
+            return "뭐" + match.group(1) + replacement
+        return replacement
+
+    return [_FORBIDDEN_SURPRISE.sub(replace, text) for text in messages]
+
+
 def load_config():
     """config.json 읽기. 없거나 깨지면 빈 키로 안전하게 반환.
     weather_api_key 는 선택 항목 — 없으면 날씨 기능만 조용히 꺼진다.
@@ -161,10 +186,13 @@ def parse_messages(text):
 
 
 def _sanitize_contents(contents):
-    """Gemini 는 첫 turn 이 user 여야 안전 → 앞쪽 model turn 제거."""
+    """학생의 선톡을 보존하면서 Gemini의 user 시작 조건을 맞춘다."""
     c = list(contents or [])
-    while c and c[0].get("role") != "user":
-        c = c[1:]
+    if c and c[0].get("role") == "model":
+        c.insert(0, {
+            "role": "user",
+            "parts": [{"text": "(아래는 학생이 먼저 연락한 대화 기록이다. 마지막 선생님 메시지에 이어서 답한다.)"}],
+        })
     return c
 
 

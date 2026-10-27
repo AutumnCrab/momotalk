@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "active": false,
+  "note": "비활성 검토 후보. event_loader는 이 폴더를 읽지 않는다. 사용자 승인 전 data/events에 복사하지 않는다.",
+  "candidates": [
+    {
+      "id": "seminar_expo_readiness_candidate",
+      "status": "proposal_not_active",
+      "simulation_name": "세미나 학내 기술 전시 사전 점검일",
+      "group": "seminar",
+      "suggested_months": [
+        4,
+        10
+      ],
+      "occurrences_per_year": 1,
+      "duration_days": 1,
+      "participants": [
+        "yuuka",
+        "noa",
+        "koyuki",
+        "rio"
+      ],
+      "basis": {
+        "official_theme": "Code: BOX의 밀레니엄 EXPO",
+        "official_source": "https://bluearchive.jp/news/newsJump/520",
+        "limitations": "전시회 테마만 공식. 월·반복·기간·네 학생의 아래 역할은 생활 시뮬레이션 제안이며 원작 이벤트 재현이 아니다."
+      },
+      "simulation_changes": [
+        "휴일 오전: 유우카는 자재·예산 점검, 노아는 자료와 연락 사항 정리, 코유키는 정해진 범위의 점검 과제.",
+        "리오는 별도 장소에서 설계를 원격으로 검토하는 후보. 동석 with에는 넣지 않는다.",
+        "오후에는 공동 점검 후 평소 휴식으로 복귀한다. 활성화한다면 해당 학생의 주간 activity보다 우선하는 이벤트 일정과 awake를 함께 작성해야 한다."
+      ],
+      "approval_needed": [
+        "행사 채택 여부와 실제 월·날짜",
+        "원격 참여 범위와 최종 장소",
+        "시각별 activity/awake와 기존 이벤트 중복 검증"
+      ]
+    },
+    {
+      "id": "seminar_year_end_break_candidate",
+      "status": "proposal_not_active",
+      "simulation_name": "세미나 연말 정리 뒤 쉬어가는 저녁",
+      "group": "seminar",
+      "suggested_months": [
+        12
+      ],
+      "occurrences_per_year": 1,
+      "duration_days": 1,
+      "participants": [
+        "yuuka",
+        "noa",
+        "koyuki"
+      ],
+      "basis": {
+        "official_theme": "비밀의 미드나이트 파티",
+        "official_source": "https://bluearchive.jp/news/newsJump/511",
+        "limitations": "공식 테마의 휴식·놀이 요소만 참고. 아래 시간·회고·연간 반복은 앱 설계다. 리오의 직접 동석은 전제하지 않는다."
+      },
+      "simulation_changes": [
+        "유우카·노아·코유키의 저녁 개인 일정을 짧은 공동 휴식과 보드게임으로 대체하는 후보.",
+        "회계 점검만 하는 날이 아니라 각자 쉴 수 있는 시간을 둔다. 밤샘과 감금·추격을 의무적으로 넣지 않는다.",
+        "채택 시 동일한 place/with와 종료 시각을 맞추고 충분한 수면 후 다음 날 일반 주간 일정으로 돌아가도록 검증한다."
+      ],
+      "approval_needed": [
+        "행사 채택 여부",
+        "최종 날짜와 장소",
+        "리오를 원격 인사에 포함할지 여부",
+        "야간 awake와 다음 날 일정 연결"
+      ]
+    }
+  ]
+}

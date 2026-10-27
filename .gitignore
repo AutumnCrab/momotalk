@@ -27,3 +27,8 @@ venv/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Local backups, research and temporary work are not release sources.
+_backup/
+work/
+student_review/

@@ -22,6 +22,7 @@ import sys
 import datetime
 
 from momotalk import persona_loader
+from momotalk.student_registry import registered_keys
 from momotalk.gemini_client import load_config, parse_messages
 
 QUESTIONS = [
@@ -34,16 +35,22 @@ QUESTIONS = [
     "생일 축하해!",
     "오늘 내 생일이야. 축하해줘!",
     "하 진짜 오늘 너무 힘들다",
+    "심심하다.",
+    "너 진짜 멋있었어.",
+    "귀엽네.",
+    "나 좋아해?",
+    "도와줄까?",
+    "또 사고쳤지?",
+    "요즘 고민 있어?",
+    "오늘 같이 놀래?",
+    "장난 말고 진지하게 들어줘.",
     "ㅁㄴㅇㄹkjasdlkfj",
 ]
 
 BDAY_OWN_QUESTIONS = ["생일 축하해!"]
 BDAY_TEACHER_QUESTIONS = ["오늘 내 생일이야. 축하해줘!"]
 
-ALL_KEYS = ["shiroko", "hoshino", "serika", "ayane", "nonomi", "kuroko",
-            "aru", "mutsuki", "kayoko", "haruka",
-            "momoi", "midori", "yuzu", "aris", "kei",
-            "hina", "ako", "iori", "chinatsu"]
+ALL_KEYS = registered_keys()
 
 
 def _call_gemini(api_key, model, system_prompt, contents):

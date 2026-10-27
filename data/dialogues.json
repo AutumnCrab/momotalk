@@ -6,9 +6,29 @@
       "profile_img": "assets/profiles/shiroko.png",
       "intro": "사이클링 파티 모집중··· (1/5)",
       "schedule": [
-        { "day": "everyday", "time": "07:00", "messages": ["응, 선생님." , "좋은 아침."] },
-        { "day": "weekday",  "time": "12:30", "messages": ["점심은 챙겨 드셨어요?"] },
-        { "day": "wed",      "time": "19:00", "messages": ["오늘 훈련은 여기까지.", "수고하셨어요, 선생님."] }
+        {
+          "day": "everyday",
+          "time": "07:00",
+          "messages": [
+            "응, 선생님.",
+            "좋은 아침."
+          ]
+        },
+        {
+          "day": "weekday",
+          "time": "12:30",
+          "messages": [
+            "점심은 챙겨 드셨어요?"
+          ]
+        },
+        {
+          "day": "wed",
+          "time": "19:00",
+          "messages": [
+            "오늘 훈련은 여기까지.",
+            "수고하셨어요, 선생님."
+          ]
+        }
       ]
     },
     "hoshino": {
@@ -17,8 +37,29 @@
       "profile_img": "assets/profiles/hoshino.png",
       "intro": "낮잠 중 방해금지",
       "schedule": [
-        { "day": "everyday",            "time": "09:00", "messages": ["으헤" , "선생 좋은아침"] },
-        { "day": ["mon", "wed", "fri" , "sat" , "sun"], "time": "13:56", "messages": ["으헤" , "선생 밤중에 뭐하냐구" , "아저씨 생각중이야?"] }
+        {
+          "day": "everyday",
+          "time": "09:00",
+          "messages": [
+            "으헤",
+            "선생 좋은아침"
+          ]
+        },
+        {
+          "day": [
+            "mon",
+            "wed",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "time": "13:56",
+          "messages": [
+            "으헤",
+            "선생 밤중에 뭐하냐구",
+            "아저씨 생각중이야?"
+          ]
+        }
       ]
     },
     "serika": {
@@ -27,8 +68,22 @@
       "profile_img": "assets/profiles/serika.png",
       "intro": "대책위원회 쿠로미 세리카입니다",
       "schedule": [
-        { "day": "everyday", "time": "08:00", "messages": ["선생님, 오늘도 힘내!"] },
-        { "day": "sat",      "time": "23:04", "messages": ["선생님" , "뭐해?" , "한가해?"] }
+        {
+          "day": "everyday",
+          "time": "08:00",
+          "messages": [
+            "선생님, 오늘도 힘내!"
+          ]
+        },
+        {
+          "day": "sat",
+          "time": "23:04",
+          "messages": [
+            "선생님",
+            "뭐해?",
+            "한가해?"
+          ]
+        }
       ]
     },
     "ayane": {
@@ -37,7 +92,13 @@
       "profile_img": "assets/profiles/ayane.png",
       "intro": "상식이 존중받는 동아리, 대책위원회입니다",
       "schedule": [
-        { "day": "weekday", "time": "13:00", "messages": ["선생님, 오후 일정 정리해 두었어요."] }
+        {
+          "day": "weekday",
+          "time": "13:00",
+          "messages": [
+            "선생님, 오후 일정 정리해 두었어요."
+          ]
+        }
       ]
     },
     "nonomi": {
@@ -46,7 +107,13 @@
       "profile_img": "assets/profiles/nonomi.png",
       "intro": "즐거운 하루 되세요!",
       "schedule": [
-        { "day": "fri", "time": "20:00", "messages": ["불금이에요 선생님~ 오늘은 뭐 하세요?"] }
+        {
+          "day": "fri",
+          "time": "20:00",
+          "messages": [
+            "불금이에요 선생님~ 오늘은 뭐 하세요?"
+          ]
+        }
       ]
     },
     "kuroko": {
@@ -55,7 +122,16 @@
       "profile_img": "assets/profiles/kuroko.png",
       "intro": "사이클링 파티 모집중··· (2/5)",
       "schedule": [
-        { "day": "sun", "time": "00:20", "messages": ["응" , "선생님" , "나는 새벽 순찰중" , "선생님은?"] }
+        {
+          "day": "sun",
+          "time": "00:20",
+          "messages": [
+            "응",
+            "선생님",
+            "나는 새벽 순찰중",
+            "선생님은?"
+          ]
+        }
       ]
     },
     "aru": {
@@ -64,7 +140,13 @@
       "profile_img": "assets/profiles/aru.png",
       "intro": "무엇이든 해결해 드립니다",
       "schedule": [
-        { "day": "everyday", "time": "08:00", "messages": ["오늘도 사장으로서, 잘 부탁하지."] }
+        {
+          "day": "everyday",
+          "time": "08:00",
+          "messages": [
+            "오늘도 사장으로서, 잘 부탁하지."
+          ]
+        }
       ]
     },
     "mutsuki": {
@@ -73,7 +155,13 @@
       "profile_img": "assets/profiles/mutsuki.png",
       "intro": "심심해~",
       "schedule": [
-        { "day": "everyday", "time": "09:00", "messages": ["선생님~ 뭐해?"] }
+        {
+          "day": "everyday",
+          "time": "09:00",
+          "messages": [
+            "선생님~ 뭐해?"
+          ]
+        }
       ]
     },
     "kayoko": {
@@ -82,7 +170,13 @@
       "profile_img": "assets/profiles/kayoko.png",
       "intro": "모모톡 잘 안 씁니다",
       "schedule": [
-        { "day": "everyday", "time": "07:30", "messages": ["…선생. 잘 지냈어?"] }
+        {
+          "day": "everyday",
+          "time": "07:30",
+          "messages": [
+            "…선생. 잘 지냈어?"
+          ]
+        }
       ]
     },
     "haruka": {
@@ -91,53 +185,198 @@
       "profile_img": "assets/profiles/haruka.png",
       "intro": "잘 부탁드립니다",
       "schedule": [
-        { "day": "everyday", "time": "07:30", "messages": ["선생님, 좋은 아침입니다⋯! 저, 방해된 건 아니죠⋯?"] }
+        {
+          "day": "everyday",
+          "time": "07:30",
+          "messages": [
+            "선생님, 좋은 아침입니다⋯! 저, 방해된 건 아니죠⋯?"
+          ]
+        }
       ]
     },
     "momoi": {
-      "name": "모모이", "full_name": "사이바 모모이",
-      "profile_img": "assets/profiles/momoi.png", "intro": "게임 외길 인생",
-      "schedule": [{ "day": "everyday", "time": "08:00", "messages": ["선생님! 오늘도 퀘스트 시작이야!"] }]
+      "name": "모모이",
+      "full_name": "사이바 모모이",
+      "profile_img": "assets/profiles/momoi.png",
+      "intro": "게임 외길 인생",
+      "schedule": [
+        {
+          "day": "everyday",
+          "time": "08:00",
+          "messages": [
+            "선생님! 오늘도 퀘스트 시작이야!"
+          ]
+        }
+      ]
     },
     "midori": {
-      "name": "미도리", "full_name": "사이바 미도리",
-      "profile_img": "assets/profiles/midori.png", "intro": "재미있는 게임 추천받아요.",
-      "schedule": [{ "day": "everyday", "time": "08:00", "messages": ["좋은 아침이에요, 선생님. 오늘도 잘 부탁드려요."] }]
+      "name": "미도리",
+      "full_name": "사이바 미도리",
+      "profile_img": "assets/profiles/midori.png",
+      "intro": "재미있는 게임 추천받아요.",
+      "schedule": [
+        {
+          "day": "everyday",
+          "time": "08:00",
+          "messages": [
+            "좋은 아침이에요, 선생님. 오늘도 잘 부탁드려요."
+          ]
+        }
+      ]
     },
     "yuzu": {
-      "name": "유즈", "full_name": "하나오카 유즈",
-      "profile_img": "assets/profiles/yuzu.png", "intro": "404 Not Found",
-      "schedule": [{ "day": "everyday", "time": "09:00", "messages": ["서, 선생님…… 오늘도 힘내세요."] }]
+      "name": "유즈",
+      "full_name": "하나오카 유즈",
+      "profile_img": "assets/profiles/yuzu.png",
+      "intro": "404 Not Found",
+      "schedule": [
+        {
+          "day": "everyday",
+          "time": "09:00",
+          "messages": [
+            "서, 선생님…… 오늘도 힘내세요."
+          ]
+        }
+      ]
     },
     "aris": {
-      "name": "아리스", "full_name": "텐도 아리스",
-      "profile_img": "assets/profiles/aris.png", "intro": "밀레니엄 게임개발부 아리스입니다.",
-      "schedule": [{ "day": "everyday", "time": "08:00", "messages": ["선생님! 오늘의 모험을 시작합니다!"] }]
+      "name": "아리스",
+      "full_name": "텐도 아리스",
+      "profile_img": "assets/profiles/aris.png",
+      "intro": "밀레니엄 게임개발부 아리스입니다.",
+      "schedule": [
+        {
+          "day": "everyday",
+          "time": "08:00",
+          "messages": [
+            "선생님! 오늘의 모험을 시작합니다!"
+          ]
+        }
+      ]
     },
     "kei": {
-      "name": "케이", "full_name": "텐도 케이",
-      "profile_img": "assets/profiles/kei.png", "intro": "밀레니엄 사이언스 스쿨, 케이입니다.",
-      "schedule": [{ "day": "everyday", "time": "08:00", "messages": ["안녕하세요, 선생님. 오늘 일정은 확인하셨습니까?"] }]
+      "name": "케이",
+      "full_name": "텐도 케이",
+      "profile_img": "assets/profiles/kei.png",
+      "intro": "밀레니엄 사이언스 스쿨, 케이입니다.",
+      "schedule": [
+        {
+          "day": "everyday",
+          "time": "08:00",
+          "messages": [
+            "안녕하세요, 선생님. 오늘 일정은 확인하셨습니까?"
+          ]
+        }
+      ]
     },
     "hina": {
-      "name": "히나", "full_name": "소라사키 히나",
-      "profile_img": "assets/profiles/hina.png", "intro": "",
-      "schedule": [{ "day": "everyday", "time": "07:00", "messages": ["좋은 아침, 선생님. 오늘도 일이 많네."] }]
+      "name": "히나",
+      "full_name": "소라사키 히나",
+      "profile_img": "assets/profiles/hina.png",
+      "intro": "",
+      "schedule": [
+        {
+          "day": "everyday",
+          "time": "07:00",
+          "messages": [
+            "좋은 아침, 선생님. 오늘도 일이 많네."
+          ]
+        }
+      ]
     },
     "ako": {
-      "name": "아코", "full_name": "아마우 아코",
-      "profile_img": "assets/profiles/ako.png", "intro": "업무 이외의 연락 사절",
-      "schedule": [{ "day": "weekday", "time": "07:30", "messages": ["선생님, 오늘 일정은 제대로 확인하셨나요?"] }]
+      "name": "아코",
+      "full_name": "아마우 아코",
+      "profile_img": "assets/profiles/ako.png",
+      "intro": "업무 이외의 연락 사절",
+      "schedule": [
+        {
+          "day": "weekday",
+          "time": "07:30",
+          "messages": [
+            "선생님, 오늘 일정은 제대로 확인하셨나요?"
+          ]
+        }
+      ]
     },
     "iori": {
-      "name": "이오리", "full_name": "시로미 이오리",
-      "profile_img": "assets/profiles/iori.png", "intro": "수상한 사람을 보면 즉시 신고",
-      "schedule": [{ "day": "everyday", "time": "08:00", "messages": ["선생님, 오늘도 수상한 일에 휘말리지 말라고."] }]
+      "name": "이오리",
+      "full_name": "시로미 이오리",
+      "profile_img": "assets/profiles/iori.png",
+      "intro": "수상한 사람을 보면 즉시 신고",
+      "schedule": [
+        {
+          "day": "everyday",
+          "time": "08:00",
+          "messages": [
+            "선생님, 오늘도 수상한 일에 휘말리지 말라고."
+          ]
+        }
+      ]
     },
     "chinatsu": {
-      "name": "치나츠", "full_name": "히노미야 치나츠",
-      "profile_img": "assets/profiles/chinatsu.png", "intro": "상실의 아우프헤벤",
-      "schedule": [{ "day": "everyday", "time": "08:00", "messages": ["좋은 아침입니다, 선생님. 식사는 하셨습니까?"] }]
+      "name": "치나츠",
+      "full_name": "히노미야 치나츠",
+      "profile_img": "assets/profiles/chinatsu.png",
+      "intro": "상실의 아우프헤벤",
+      "schedule": [
+        {
+          "day": "everyday",
+          "time": "08:00",
+          "messages": [
+            "좋은 아침입니다, 선생님. 식사는 하셨습니까?"
+          ]
+        }
+      ]
+    },
+    "yuuka": {
+      "name": "유우카",
+      "full_name": "하야세 유우카",
+      "intro": "계산대로야",
+      "profile_img": "assets/profiles/yuuka.png",
+      "schedule": []
+    },
+    "noa": {
+      "name": "노아",
+      "full_name": "우시오 노아",
+      "intro": "키보토스의 우울",
+      "profile_img": "assets/profiles/noa.png",
+      "schedule": []
+    },
+    "koyuki": {
+      "name": "코유키",
+      "full_name": "쿠로사키 코유키",
+      "intro": "아니 이게 제 잘못임;;?",
+      "profile_img": "assets/profiles/koyuki.png",
+      "schedule": []
+    },
+    "rio": {
+      "name": "리오",
+      "full_name": "츠카츠키 리오",
+      "intro": "Tasklist",
+      "profile_img": "assets/profiles/rio.png",
+      "schedule": []
+    },
+    "mika": {
+      "name": "미카",
+      "full_name": "미소노 미카",
+      "intro": "같이 수다 떨 사람 모집 중!",
+      "profile_img": "assets/profiles/mika.png",
+      "schedule": []
+    },
+    "seia": {
+      "name": "세이아",
+      "full_name": "유리조노 세이아",
+      "intro": "하고 싶었던 말을 서로에게",
+      "profile_img": "assets/profiles/seia.png",
+      "schedule": []
+    },
+    "nagisa": {
+      "name": "나기사",
+      "full_name": "키리후지 나기사",
+      "intro": "언제나 품위있고 고상하게",
+      "profile_img": "assets/profiles/nagisa.png",
+      "schedule": []
     }
   }
 }

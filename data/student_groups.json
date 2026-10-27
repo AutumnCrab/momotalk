@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "note": "동행 판정용 시뮬레이션 그룹. 케이의 공식 소속을 변경하는 데이터가 아니다.",
+  "groups": {
+    "abydos": [
+      "shiroko",
+      "hoshino",
+      "serika",
+      "ayane",
+      "nonomi",
+      "kuroko"
+    ],
+    "problem_solver68": [
+      "aru",
+      "mutsuki",
+      "kayoko",
+      "haruka"
+    ],
+    "game_development": [
+      "momoi",
+      "midori",
+      "yuzu",
+      "aris",
+      "kei"
+    ],
+    "prefect_team": [
+      "hina",
+      "ako",
+      "iori",
+      "chinatsu"
+    ],
+    "seminar": [
+      "yuuka",
+      "noa",
+      "koyuki",
+      "rio"
+    ],
+    "tea_party": [
+      "mika",
+      "seia",
+      "nagisa"
+    ]
+  }
+}
