@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "pending_review",
+  "students": [
+    {
+      "key": "mika",
+      "name": "미소노 미카",
+      "candidate": "mika/candidate.json",
+      "sha256": "899b1c2afd2a7e6f43a78938452ac48037c83b3d5ff86d00c7fe6c212769b486"
+    },
+    {
+      "key": "seia",
+      "name": "유리조노 세이아",
+      "candidate": "seia/candidate.json",
+      "sha256": "b440fdd77f16a30314031197c4aa4ffd72ef605941376f1b4b9bd1094ab780e3"
+    },
+    {
+      "key": "nagisa",
+      "name": "키리후지 나기사",
+      "candidate": "nagisa/candidate.json",
+      "sha256": "8528b6b0ec68c32de74994f9d71a087593fd8ae4a7cfd28c8cb6fcff3cac5206"
+    }
+  ]
+}

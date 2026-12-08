@@ -13,6 +13,8 @@ from momotalk.paths import get_base_dir
 import json
 import re
 import time
+from .register_guard import enforce_register, register_policy
+from .persona_text_rules import normalize_persona_messages, transform_unquoted, last_request_text
 
 from PyQt5.QtCore import QThread, pyqtSignal
 
@@ -27,6 +29,7 @@ DEFAULT_OPENAI_MODEL = "gpt-4o-mini"
 
 
 _SURPRISE_EXPRESSIONS = {
+    "neru": "어", "asuna": "어라", "karin": "어", "toki": "앗",
     "ako": "앗", "aris": "앗", "aru": "어", "ayane": "앗",
     "chinatsu": "아", "haruka": "아", "hina": "어", "hoshino": "어",
     "iori": "뭐야", "kayoko": "아", "kei": "앗", "koyuki": "앗",
@@ -34,12 +37,26 @@ _SURPRISE_EXPRESSIONS = {
     "mutsuki": "어", "rio": "아", "seia": "아", "serika": "뭐야",
     "shiroko": "아", "yuuka": "앗", "yuzu": "아",
 }
+_SURPRISE_ALLOWED = frozenset({'nagisa', 'nonomi', 'noa', 'akane'})
 _FORBIDDEN_SURPRISE = re.compile(r"(?<!\w)(?:어(,\s*))?어머(?:나|머)?(?!\w)")
 
 
-def correct_student_messages(char_key, messages):
-    """금지 감탄사만 로컬 교정한다. 어머니·어머님 등 단어와 예외 학생은 보존한다."""
-    replacement = _SURPRISE_EXPRESSIONS.get(char_key)
+def correct_student_messages(char_key, messages, context_text=''):
+    """설정된 표기·호칭과 지정된 감탄사·평서형을 공통 출력 경로에서 교정한다."""
+    from .persona_loader import load_persona
+    persona = load_persona(char_key)
+    messages = normalize_persona_messages(persona, messages, context_text=context_text)
+    if char_key == "aris":
+        messages = [re.sub(
+            r"('[^'\n]*'|\"[^\"\n]*\"|‘[^’\n]*’|“[^”\n]*”)|아니(?:에|예)요(?=[.!。！…]|$)",
+            lambda match: match.group(1) if match.group(1) else "아닙니다", text) for text in messages]
+    if char_key == "nagisa":
+        messages = [re.sub(
+            r"바쁘신\s*와중에\s*답장\s*(?:해\s*)?주셔서\s*(?:감사합니다|감사해요|고마워요)",
+            "답장 주셔서 반가워요", text) for text in messages]
+    if char_key in _SURPRISE_ALLOWED:
+        return messages
+    replacement = _SURPRISE_EXPRESSIONS.get(char_key, '앗' if persona else None)
     if replacement is None:
         return messages
 
@@ -48,7 +65,7 @@ def correct_student_messages(char_key, messages):
             return "뭐" + match.group(1) + replacement
         return replacement
 
-    return [_FORBIDDEN_SURPRISE.sub(replace, text) for text in messages]
+    return [transform_unquoted(text, lambda part: _FORBIDDEN_SURPRISE.sub(replace, part)) for text in messages]
 
 
 def load_config():
@@ -186,12 +203,12 @@ def parse_messages(text):
 
 
 def _sanitize_contents(contents):
-    """학생의 선톡을 보존하면서 Gemini의 user 시작 조건을 맞춘다."""
+    """이전 학생 대사를 보존하면서 Gemini의 user 시작 조건을 맞춘다."""
     c = list(contents or [])
     if c and c[0].get("role") == "model":
         c.insert(0, {
             "role": "user",
-            "parts": [{"text": "(아래는 학생이 먼저 연락한 대화 기록이다. 마지막 선생님 메시지에 이어서 답한다.)"}],
+            "parts": [{"text": "(아래는 이전 대화 기록이다. 첫 항목만으로 누가 먼저 연락했는지는 판단하지 않는다. 시스템의 발신 기록 안내와 마지막 선생님 메시지에 맞춰 답한다.)"}],
         })
     return c
 
@@ -208,6 +225,9 @@ class GeminiWorker(QThread):
         self.model = model or DEFAULT_MODEL
         self.system_prompt = system_prompt
         self.contents = _sanitize_contents(contents)
+        self._context_text = last_request_text(contents)
+        from .persona_loader import load_persona
+        self._register_policy = register_policy(load_persona(char_key))
 
     def run(self):
         # DNS 조회 실패(getaddrinfo failed) 같은 순간적인 네트워크 오류는 재시도하면
@@ -231,6 +251,22 @@ class GeminiWorker(QThread):
                 messages = parse_messages(getattr(response, "text", None))
                 if not messages:
                     self.failed.emit(self.char_key, "빈 응답")
+                    return
+                messages = correct_student_messages(self.char_key, messages, context_text=getattr(self, '_context_text', ''))
+
+                def rewrite(prompt, contents):
+                    repaired = client.models.generate_content(
+                        model=self.model, contents=contents,
+                        config=types.GenerateContentConfig(
+                            system_instruction=prompt, response_mime_type="application/json", temperature=0))
+                    return correct_student_messages(self.char_key, parse_messages(getattr(repaired, "text", None)),
+                                                    context_text=getattr(self, '_context_text', ''))
+
+                try:
+                    messages = enforce_register(self._register_policy, messages, rewrite)
+                except Exception:
+                    # 교정 실패는 최초 생성 재시도 루프로 보내지 않는다(교정은 최대 한 번).
+                    self.failed.emit(self.char_key, "REGISTER_CORRECTION_FAILED")
                     return
                 self.done.emit(self.char_key, messages)
                 return

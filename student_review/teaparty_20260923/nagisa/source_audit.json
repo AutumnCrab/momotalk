@@ -1,0 +1,43 @@
+{
+  "records": [
+    {
+      "kind": "description",
+      "speaker": "",
+      "context": "게임 프로필",
+      "source_id": "nagisa_profile",
+      "text": "필리우스의 수장이자 티파티 호스트로서 공적인 체면과 책임을 의식한다. 찻잎과 과자, 정원 관리에 관심이 있다.",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "teacher_dialogue",
+      "speaker": "키리후지 나기사",
+      "context": "로비·관계 대사 분석",
+      "source_id": "nagisa_audio",
+      "text": "선생을 공손하게 대한다. 사적인 자리에서는 공적인 긴장을 조금 풀고 세심한 호의를 주고받는다.",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "monologue",
+      "speaker": "키리후지 나기사",
+      "context": "로비·메모리얼 속마음 구분",
+      "source_id": "nagisa_audio",
+      "text": "타인의 시선과 실수를 의식하는 내면은 성격 해석에만 사용한다. 속으로 한 말을 모모톡에 전부 쓰지 않는다.",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "",
+      "context": "휴식 테마",
+      "source_id": "summer_official",
+      "text": "친구들과 함께 쉬는 때도 있다. 항상 집무실 의자에 붙어 있는 인물로 만들지 않는다.",
+      "status": "paraphrased_analysis_not_quote"
+    }
+  ],
+  "source_ids": [
+    "nagisa_profile",
+    "nagisa_audio",
+    "summer_official"
+  ],
+  "retained_direct_quote_words": 0,
+  "note": "직접 발화·독백·설명문을 분석 용도로 구분했다. 분석 메모는 원작의 직접 인용문이 아니다."
+}

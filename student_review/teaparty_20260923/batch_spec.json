@@ -1,0 +1,16 @@
+{
+  "students": [
+    {
+      "request": "mika/request.json",
+      "draft": "mika/draft.json"
+    },
+    {
+      "request": "seia/request.json",
+      "draft": "seia/draft.json"
+    },
+    {
+      "request": "nagisa/request.json",
+      "draft": "nagisa/draft.json"
+    }
+  ]
+}

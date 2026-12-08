@@ -1,0 +1,129 @@
+{
+  "scope": "공개 프로필·게임 대사 전사·한국어 캡처를 읽어 분석한 자료. 원문 전체나 API 생성물 아님.",
+  "sources": [
+    {
+      "id": "mika_profile",
+      "title": "한국어 게임 프로필 미러: 미소노 미카",
+      "url": "https://blue-utils.me/student/mika?lang=ko",
+      "accessed_on": "2026-09-23",
+      "type": "secondary_or_rehost",
+      "access": "page_read",
+      "scope": "이름, 17세, 3학년, 5월 8일, 전 파테르 수장, 수다와 액세서리 취미.",
+      "limitations": "게임 데이터 재게시 자료이며 퍼블리셔의 직접 페이지는 아니다.",
+      "verified_official": false
+    },
+    {
+      "id": "seia_profile",
+      "title": "한국어 게임 프로필 미러: 유리조노 세이아",
+      "url": "https://blue-utils.me/student/seia?lang=ko",
+      "accessed_on": "2026-09-23",
+      "type": "secondary_or_rehost",
+      "access": "page_read",
+      "scope": "이름, 17세, 3학년, 9월 29일, 상투스, 독서와 수수께끼, 회복 뒤 호기심과 장난기.",
+      "limitations": "게임 데이터 미러. 모든 스토리 시점과 공식 한국어 대사를 확인한 것은 아니다.",
+      "verified_official": false
+    },
+    {
+      "id": "nagisa_profile",
+      "title": "한국어 게임 프로필 미러: 키리후지 나기사",
+      "url": "https://blue-utils.me/student/nagisa?lang=ko",
+      "accessed_on": "2026-09-23",
+      "type": "secondary_or_rehost",
+      "access": "page_read",
+      "scope": "이름, 17세, 3학년, 7월 4일, 필리우스와 호스트, 찻잎·과자·정원 취미.",
+      "limitations": "게임 데이터 재게시 자료이며 퍼블리셔의 직접 페이지는 아니다.",
+      "verified_official": false
+    },
+    {
+      "id": "mika_audio",
+      "title": "미카 게임 대사 전사",
+      "url": "https://bluearchive.wiki/wiki/Mika/audio",
+      "accessed_on": "2026-09-23",
+      "type": "secondary_or_rehost",
+      "access": "search_index_excerpt_read_direct_open_unavailable",
+      "scope": "선생을 향한 밝고 가까운 태도, 장난과 망설임, 호의에 대한 감사.",
+      "limitations": "일본어/영어 전사 자료. 한국어 원문 코퍼스가 아니며 미사용 대사 표기는 사용하지 않았다.",
+      "verified_official": false
+    },
+    {
+      "id": "seia_audio",
+      "title": "세이아 게임 대사 전사와 글로벌 별도 음성 구분",
+      "url": "https://bluearchive.wiki/wiki/Seia/audio",
+      "accessed_on": "2026-09-23",
+      "type": "secondary_or_rehost",
+      "access": "search_index_excerpt_read_direct_open_unavailable",
+      "scope": "JP/GL 발화 차이, 낯선 경험에 대한 관심, 장난과 감사, 선생을 더 알아가려는 태도.",
+      "limitations": "글로벌과 일본판 어체가 다르다. 일본판 반말을 한국어의 기본 말투로 이식하지 않았다.",
+      "verified_official": false
+    },
+    {
+      "id": "nagisa_audio",
+      "title": "나기사 게임 대사 전사",
+      "url": "https://bluearchive.wiki/wiki/Nagisa/audio",
+      "accessed_on": "2026-09-23",
+      "type": "secondary_or_rehost",
+      "access": "search_index_excerpt_read_direct_open_unavailable",
+      "scope": "공적인 품위, 샬레에서의 긴장 완화, 배려와 사적인 호의에 대한 어색함.",
+      "limitations": "일본어/영어 전사. 속마음·독백을 선생에게 실제로 보낸 메시지로 취급하지 않았다.",
+      "verified_official": false
+    },
+    {
+      "id": "seia_kr_capture",
+      "title": "한국어 모집 소개 화면 재게시 캡처",
+      "url": "https://kuroehanakoit.tistory.com/44",
+      "accessed_on": "2026-09-23",
+      "type": "secondary_or_rehost",
+      "access": "linked_image_visually_read",
+      "scope": "한국어 화면의 선생님 호칭과 존댓말, 생일 9월 29일을 직접 확인.",
+      "limitations": "영상 캡처 재게시물이다. 해당 화면만 확인했으며 블로그의 성능·성우·밈 해설은 사용하지 않았다.",
+      "verified_official": false
+    },
+    {
+      "id": "mika_kr_line",
+      "title": "미카 한국어 성장 대사 전사 게시물",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/62819958",
+      "accessed_on": "2026-09-23",
+      "type": "secondary_or_rehost",
+      "access": "page_read",
+      "scope": "선생님 호칭과 친근한 반말이 결합된 한국어 발화의 보조 대조.",
+      "limitations": "사용자가 전사한 단일 대사다. 공식 원문 전수 검증이나 댓글의 해석을 근거로 하지 않았다.",
+      "verified_official": false
+    },
+    {
+      "id": "seia_story_summary",
+      "title": "세이아 프로필·행적 정리",
+      "url": "https://bluearchive.wiki/wiki/Seia",
+      "accessed_on": "2026-09-23",
+      "type": "secondary_or_rehost",
+      "access": "search_index_excerpt_read",
+      "scope": "회복 이후의 생활 국면과 예지에 의존하지 않는 현재 행동을 기본 시점으로 잡는 데 참고.",
+      "limitations": "2차 정리 자료. 미래예지의 현재 사용 가능 여부를 과장하지 않는 보수적인 시점 선택이다.",
+      "verified_official": false
+    },
+    {
+      "id": "summer_official",
+      "title": "공식 이벤트 안내: 夏空のやくそく",
+      "url": "https://bluearchive.jp/news/newsJump/571",
+      "accessed_on": "2026-09-23",
+      "type": "publisher",
+      "access": "search_index_official_text_read_direct_open_iframe_only",
+      "scope": "티파티 세 사람이 휴가지에서 함께 시간을 보내는 공식 이벤트 테마.",
+      "limitations": "연간 반복, 월, 기간, 앱의 구체적 장소와 일정은 모두 새 시뮬레이션 제안이다.",
+      "verified_official": true
+    }
+  ],
+  "excluded": [
+    {
+      "source": "https://namu.wiki/w/유리조노%20세이아",
+      "reason": "직접 접근 실패. 읽은 것으로 취급하지 않음."
+    },
+    {
+      "source": "AI 요약 사이트, 캐릭터 챗봇 프로필, Pixiv 소설과 팬 만화 검색 결과",
+      "reason": "2차 창작과 사실이 혼재해 기본 성격 근거에서 제외."
+    },
+    {
+      "source": "각 프로필 페이지의 전투 성능·스킬·픽업·장비와 커뮤니티 댓글",
+      "reason": "대화 페르소나에 불필요하거나 검증되지 않은 영역."
+    }
+  ]
+}

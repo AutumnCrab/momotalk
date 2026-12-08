@@ -44,7 +44,10 @@ def _clean_example(value):
         reply = [reply]
     if not isinstance(reply, list) or not reply or not all(isinstance(x, str) and x.strip() for x in reply):
         return None
-    return dict(value, reply=reply)
+    cleaned = dict(value, reply=reply)
+    if not isinstance(cleaned.get("voice_tone", ""), str):
+        cleaned.pop("voice_tone", None)
+    return cleaned
 
 
 def _ngrams(text):
@@ -52,14 +55,19 @@ def _ngrams(text):
     return {text[i:i+2] for i in range(max(0, len(text)-1))}
 
 
-def select_few_shots(persona, user_text="", limit=MAX_EXAMPLES, budget=EXAMPLE_CHAR_BUDGET):
+def select_few_shots(persona, user_text="", limit=None, budget=EXAMPLE_CHAR_BUDGET):
     """Rank examples only, never replace a student's behavior with keyword logic.
 
     Existing personas keep their legacy-anchor policy. A persona can explicitly
     opt into ``voice_first`` to rank its entire few_shot voice bank and reserve
     room for teacher/context examples (normally three voice plus two context).
-    Latest user words only rank examples; they are never made into system rules.
+    ``voice_reference`` instead keeps up to twelve short question/reply pairs,
+    without matching the user's question or using a story/context bank.
+    Latest user words only rank legacy examples; they never become system rules.
     """
+    voice_reference = persona.get("few_shot_selection") == "voice_reference"
+    if limit is None:
+        limit = 12 if voice_reference else MAX_EXAMPLES
     if limit <= 0 or budget <= 0:
         return []
     legacy = [_clean_example(x) for x in persona.get("few_shot", []) if isinstance(x, dict)] if isinstance(persona.get("few_shot", []), list) else []
@@ -72,7 +80,10 @@ def select_few_shots(persona, user_text="", limit=MAX_EXAMPLES, budget=EXAMPLE_C
         overlap = len(g & grams) / max(1, len(g | grams))
         fallback = (len(preferred)-preferred.index(ex.get("scenario"))) if ex.get("scenario") in preferred else 0
         return (overlap, fallback)
-    if persona.get("few_shot_selection") == "voice_first" and legacy and modern:
+    if voice_reference:
+        candidates = [ex for ex in legacy if not ex.get("context")]
+        limit = min(limit, 12)
+    elif persona.get("few_shot_selection") == "voice_first" and legacy and modern:
         # Preserve context metadata when the two banks contain the same pair.
         # Deduplication below counts that pair once, not as two examples.
         modern_by_pair = {(ex["user"], tuple(ex["reply"])): ex for ex in modern}
@@ -95,6 +106,8 @@ def select_few_shots(persona, user_text="", limit=MAX_EXAMPLES, budget=EXAMPLE_C
     for ex in candidates:
         signature = (ex["user"], tuple(ex["reply"]))
         size = len(ex["user"]) + sum(map(len, ex["reply"]))
+        if voice_reference:
+            size += len(ex.get("voice_tone") or "")
         if signature in seen or used + size > budget:
             continue
         out.append(ex); seen.add(signature); used += size
@@ -103,13 +116,35 @@ def select_few_shots(persona, user_text="", limit=MAX_EXAMPLES, budget=EXAMPLE_C
     return out
 
 
+REQUEST_END = 'request_end'
+
+
+def mark_request_end(store_list):
+    """Persist a request receipt independently of whether a reply/error is displayed."""
+    for i in range(len(store_list) - 1, -1, -1):
+        row = store_list[i]
+        if row[0] == 'absent':
+            continue
+        if row[0] != 'send' or (len(row) > 3 and row[3] == REQUEST_END):
+            return False
+        fields = tuple(row[:3]) if len(row) >= 3 else tuple(row[:2]) + (None,)
+        store_list[i] = fields + (REQUEST_END,) + tuple(row[4:])
+        return True
+    return False
+
+
 def latest_teacher_input(store_list):
     """Only the currently unanswered teacher burst, not old unrelated questions."""
     texts = []
     for row in reversed(store_list):
         if not isinstance(row, (list, tuple)) or len(row) < 2:
             continue
+        if row[0] == 'absent':
+            continue
         if row[0] != "send":
+            break
+        # The last row may be this request's receipt; an earlier receipt ends it.
+        if texts and len(row) > 3 and row[3] == REQUEST_END:
             break
         if isinstance(row[1], str):
             texts.append(row[1])

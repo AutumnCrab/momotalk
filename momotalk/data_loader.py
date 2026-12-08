@@ -69,7 +69,7 @@ def load_characters():
             "key": key,
             "name": c.get("name", key),
             "full_name": c.get("full_name", c.get("name", key)),
-            "profile_img": os.path.join(BASE_DIR, c.get("profile_img", "")) if c.get("profile_img") else "",
+            "profile_img": os.path.join(BASE_DIR, c.get("profile_img") or ("assets/profiles/" + key + ".png")),
             "intro": c.get("intro", ""),
             "schedule": schedule,
             "snippet": first_msg or "...",

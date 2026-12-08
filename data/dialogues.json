@@ -377,6 +377,41 @@
       "intro": "언제나 품위있고 고상하게",
       "profile_img": "assets/profiles/nagisa.png",
       "schedule": []
+    },
+    "neru": {
+      "name": "네루",
+      "full_name": "미카모 네루",
+      "profile_img": "",
+      "intro": "아앙? 장난하냐?!",
+      "schedule": []
+    },
+    "asuna": {
+      "name": "아스나",
+      "full_name": "이치노세 아스나",
+      "profile_img": "",
+      "intro": "재밌는 일, 같이 찾으러 가자!",
+      "schedule": []
+    },
+    "karin": {
+      "name": "카린",
+      "full_name": "카쿠다테 카린",
+      "profile_img": "",
+      "intro": "타겟은 놓치지 않아.",
+      "schedule": []
+    },
+    "akane": {
+      "name": "아카네",
+      "full_name": "무로카사 아카네",
+      "profile_img": "",
+      "intro": "따뜻한 홍차 한 잔의 여유",
+      "schedule": []
+    },
+    "toki": {
+      "name": "토키",
+      "full_name": "아스마 토키",
+      "profile_img": "",
+      "intro": "항시 대기 중.",
+      "schedule": []
     }
   }
 }

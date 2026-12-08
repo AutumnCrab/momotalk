@@ -1,0 +1,53 @@
+{
+  "note": "앱에서 사용하는 구역 분리. 실제 교실 배정이나 건물 내부 배치를 공식 설정으로 주장하지 않음.",
+  "places": {
+    "티파티 응접실": {
+      "category": "학교",
+      "entry_count": 14
+    },
+    "티파티 집무실": {
+      "category": "학교",
+      "entry_count": 20
+    },
+    "트리니티 도서관 열람실": {
+      "category": "학교",
+      "entry_count": 7
+    },
+    "트리니티 도서관 서고": {
+      "category": "학교",
+      "entry_count": 9
+    },
+    "트리니티 도서관 휴게실": {
+      "category": "학교",
+      "entry_count": 7
+    },
+    "트리니티 학생식당": {
+      "category": "식당",
+      "entry_count": 6
+    },
+    "트리니티 정원": {
+      "category": "야외",
+      "entry_count": 6
+    },
+    "트리니티 온실": {
+      "category": "학교",
+      "entry_count": 1
+    },
+    "트리니티 교내 상점가": {
+      "category": "상점",
+      "entry_count": 2
+    },
+    "트리니티 3학년 교실 A": {
+      "category": "학교",
+      "entry_count": 17
+    },
+    "트리니티 3학년 교실 B": {
+      "category": "학교",
+      "entry_count": 11
+    },
+    "트리니티 3학년 교실 C": {
+      "category": "학교",
+      "entry_count": 16
+    }
+  }
+}

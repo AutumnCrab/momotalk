@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "requested_name": "쿠로사키 코유키",
+  "key": "koyuki",
+  "status": "sources_reviewed_for_draft",
+  "source_url": null,
+  "sources": [
+    {
+      "id": "koyuki_profile",
+      "url": "https://blue-utils.me/student/koyuki?lang=ko",
+      "title": "코유키 프로필",
+      "type": "game_profile_mirror",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "세미나 소속, 1학년, 15세, 2월 14일. 암호와 수학에 재능이 있으나 본인은 자각이 낮고, 운을 시험하며 실패해도 다시 나서는 성향."
+    },
+    {
+      "id": "koyuki_audio",
+      "url": "https://bluearchive.wiki/wiki/Koyuki/audio",
+      "title": "Koyuki voiceover",
+      "type": "secondary_game_dialogue_transcript",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "일본어/영어 일반 로비·관계 대사. 재미를 찾는 높은 에너지, 능력은 있지만 따분한 일은 피하고 싶은 반응, 믿고 맡기는 데 대한 반응을 참고. 미사용·전투 보이스는 제외.",
+      "access_method": "search_index_text"
+    },
+    {
+      "id": "koyuki_pajama_audio",
+      "url": "https://bluearchive.wiki/wiki/Koyuki_%28Pajama%29/audio",
+      "title": "Koyuki (Pajama) voiceover",
+      "type": "secondary_game_dialogue_transcript",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "놀이 제안과 상황에 따라 말이 바뀌는 흐름의 보조 자료. 파자마·반성실·도주 상태를 상시 인격이나 현재 장소로 고정하지 않음.",
+      "access_method": "search_index_text"
+    },
+    {
+      "id": "midnight_official",
+      "url": "https://bluearchive.jp/news/newsJump/511",
+      "title": "비밀의 미드나이트 파티 공식 소개",
+      "type": "official_announcement",
+      "accessed_on": "2026-09-23",
+      "verified_official": true,
+      "summary": "파자마·밤의 놀이 이벤트라는 테마의 근거. 게임 공지의 개최일을 매년 반복되는 세계관 일정으로 간주하지 않음.",
+      "access_method": "search_index_text; direct HTML only exposed frame"
+    },
+    {
+      "id": "koyuki_intro",
+      "url": "https://blue-utils.me/static/img/intro/GL/kr/koyuki.jpg",
+      "title": "한국어 코유키 소개 카드",
+      "type": "promotional_image_mirror",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "1학년과 천재적 해독 능력, 운을 시험하는 성향을 소개 이미지에서도 대조. 이 카드의 혼잣말을 선생에 대한 반말로 전이하지 않음."
+    }
+  ],
+  "source_records": [
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "세미나 소속, 1학년, 15세, 2월 14일. 암호와 수학에 재능이 있으나 본인은 자각이 낮고, 운을 시험하며 실패해도 다시 나서는 성향.",
+      "context": "코유키 프로필",
+      "source_id": "koyuki_profile",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "일본어/영어 일반 로비·관계 대사. 재미를 찾는 높은 에너지, 능력은 있지만 따분한 일은 피하고 싶은 반응, 믿고 맡기는 데 대한 반응을 참고. 미사용·전투 보이스는 제외.",
+      "context": "Koyuki voiceover",
+      "source_id": "koyuki_audio",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "놀이 제안과 상황에 따라 말이 바뀌는 흐름의 보조 자료. 파자마·반성실·도주 상태를 상시 인격이나 현재 장소로 고정하지 않음.",
+      "context": "Koyuki (Pajama) voiceover",
+      "source_id": "koyuki_pajama_audio",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "파자마·밤의 놀이 이벤트라는 테마의 근거. 게임 공지의 개최일을 매년 반복되는 세계관 일정으로 간주하지 않음.",
+      "context": "비밀의 미드나이트 파티 공식 소개",
+      "source_id": "midnight_official",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "1학년과 천재적 해독 능력, 운을 시험하는 성향을 소개 이미지에서도 대조. 이 카드의 혼잣말을 선생에 대한 반말로 전이하지 않음.",
+      "context": "한국어 코유키 소개 카드",
+      "source_id": "koyuki_intro",
+      "status": "paraphrased_analysis_not_quote"
+    }
+  ],
+  "research_priority": [
+    "공식 직접 대사",
+    "공식 스토리 행동",
+    "공식 프로필",
+    "신뢰할 수 있는 정리",
+    "나무위키 설명"
+  ],
+  "identity_checklist": [
+    "한국어/원문 이름",
+    "학원/동아리/역할",
+    "학년/나이/생일",
+    "기본 및 시즈널 버전",
+    "주요 관계"
+  ],
+  "canonical_boundary": "주간 시간표와 연간 반복 날짜는 simulation. 원작의 공식 시간표로 주장하지 않는다.",
+  "excluded_count": 0,
+  "research_limits": [
+    "나무위키 직접 열람 실패: 접근했다고 주장하지 않음.",
+    "공식 한국어 대사의 전수 수집은 아님. 공개 한국어 카드/캡처와 일본어·영어 전사본의 근거 범위를 구분.",
+    "실시간 Gemini 호출 없이 요청된 학생 데이터를 작성하는 작업."
+  ]
+}

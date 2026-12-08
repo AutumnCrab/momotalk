@@ -1,0 +1,20 @@
+{
+  "students": [
+    {
+      "request": "yuuka/request.json",
+      "draft": "yuuka/draft.json"
+    },
+    {
+      "request": "noa/request.json",
+      "draft": "noa/draft.json"
+    },
+    {
+      "request": "koyuki/request.json",
+      "draft": "koyuki/draft.json"
+    },
+    {
+      "request": "rio/request.json",
+      "draft": "rio/draft.json"
+    }
+  ]
+}

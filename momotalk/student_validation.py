@@ -5,6 +5,8 @@ import re
 from pathlib import Path
 from momotalk.student_registry import valid_key
 from momotalk.persona_features import BLOCKS, MAX_FIELD_CHARS
+from momotalk.register_guard import register_policy
+from momotalk.persona_text_rules import normalize_persona_messages, ADDRESS_CONTEXT_CUES
 
 DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 TAGS = {None, "O", "X", "S", "W"}
@@ -92,6 +94,8 @@ def validate_persona(persona, registered=None, places=None, strict=False):
         return {"ok": False, "errors": ["persona must be an object"], "warnings": []}
     for key in ("key", "name", "persona", "speech_style"):
         if not isinstance(persona.get(key), str) or not persona[key].strip(): err(key, "nonempty string required")
+    if register_policy(persona) is None:
+        (err if strict else warn)("speech_style", "basic register is unclear; declare 반말/존댓말 or speech_register")
     if not valid_key(persona.get("key")): err("key", "lowercase ASCII identifier required")
     birthday = persona.get("birthday")
     if birthday is not None:
@@ -104,16 +108,38 @@ def validate_persona(persona, registered=None, places=None, strict=False):
     if strict and not birthday: err("birthday", "identity review required")
     terms = persona.get("address_terms")
     if not isinstance(terms, dict) or not terms.get("teacher"): err("address_terms.teacher", "teacher address required")
+    contexts = persona.get('address_contexts', {})
+    if not isinstance(contexts, dict):
+        err('address_contexts', 'object required')
+    else:
+        for target, modes in contexts.items():
+            if not isinstance(target, str) or not isinstance(terms, dict) or target not in terms:
+                err('address_contexts.'+str(target), 'ordinary target address must be declared'); continue
+            if not isinstance(modes, dict):
+                err('address_contexts.'+target, 'context object required'); continue
+            for mode, values in modes.items():
+                if isinstance(values, str): values = [values]
+                if mode not in ADDRESS_CONTEXT_CUES or not isinstance(values, list) or not values or not all(isinstance(x,str) and x for x in values):
+                    err('address_contexts.'+target+'.'+mode, 'known context and nonempty address forms required')
+    constraints = persona.get('speech_constraints') or {}
+    fixed = constraints.get('fixed_expressions', {}) if isinstance(constraints, dict) else {}
+    if not isinstance(fixed, dict) or not all(isinstance(k,str) and k and isinstance(v,str) and v for k,v in fixed.items()):
+        err('speech_constraints.fixed_expressions', 'nonempty spelling-to-canonical-form map required')
     for field, _ in BLOCKS:
         value = persona.get(field)
         if value is not None and not isinstance(value, dict): err(field, "object required")
         if isinstance(value, dict) and len(json.dumps(value, ensure_ascii=False, separators=(",", ":"))) > MAX_FIELD_CHARS:
             err(field, "too long for runtime prompt budget")
+    voice_reference = persona.get("few_shot_selection") == "voice_reference"
+    if voice_reference and not persona.get("few_shot"):
+        err("few_shot", "voice_reference requires expression examples")
     if strict:
         for field in ("speech_patterns", "speech_constraints", "teacher_relationship", "behavior_rules"):
             if not isinstance(persona.get(field), dict) or not persona[field]: err(field, "reviewed rules required")
         if not (persona.get("speech_constraints") or {}).get("avoid_overuse"): err("speech_constraints", "avoid_overuse rules required")
-        if not persona.get("teacher_few_shot"): err("teacher_few_shot", "representative teacher conversations required")
+        if not persona.get("teacher_few_shot") and not (
+                voice_reference and persona.get("few_shot")):
+            err("teacher_few_shot", "representative teacher conversations or voice references required")
     for field in ("few_shot", "teacher_few_shot"):
         value = persona.get(field, [])
         if not isinstance(value, list): err(field, "array required"); continue
@@ -121,10 +147,15 @@ def validate_persona(persona, registered=None, places=None, strict=False):
         for i, ex in enumerate(value):
             at = "%s[%s]" % (field, i)
             if not isinstance(ex, dict): err(at, "object required"); continue
+            if voice_reference and field == "few_shot" and ex.get("context"):
+                err(at, "voice references must not contain story context")
             reply = ex.get("reply")
             if isinstance(reply, str): reply = [reply]
             if not isinstance(ex.get("user"), str) or not ex.get("user", "").strip(): err(at, "user text required")
             if not isinstance(reply, list) or not reply or not all(isinstance(x, str) and x.strip() for x in reply): err(at, "reply must contain nonempty strings"); continue
+            context_text = (ex.get('user') if isinstance(ex.get('user'), str) else '') + ' ' + json.dumps(ex.get('context', ''), ensure_ascii=False)
+            if normalize_persona_messages(persona, reply, context_text=context_text) != reply:
+                warn(at, 'spoken example differs from configured address/spelling rules')
             sig = (ex.get("user"), tuple(reply))
             if sig in seen: warn(at, "duplicate conversation example")
             seen.add(sig)

@@ -1,0 +1,19 @@
+{
+  "registered": [
+    "mika",
+    "seia",
+    "nagisa"
+  ],
+  "backup": "student_backups/20260922_181614_957235_batch",
+  "restart_required": true,
+  "annual_events_activated": 0,
+  "approved_names": [
+    "미소노 미카",
+    "유리조노 세이아",
+    "키리후지 나기사"
+  ],
+  "review_sha256": "4b2d28c28ae93c3025ed6f6314470684229edeb7c9120f2dcaea503cd70cc47e",
+  "approval_scope": "User explicitly requested these three students; assistant-reviewed local artifact registration. No separate human canon certification.",
+  "backup_in_distributed_patch": false,
+  "backup_note": "등록 중 생성된 모델 작업 폴더의 백업 경로이며 ZIP에는 포함하지 않는다. 사용자 PC의 원본은 설치 전에 직접 백업해야 한다."
+}

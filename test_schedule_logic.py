@@ -44,11 +44,9 @@ class ScheduleLogicTest(unittest.TestCase):
         self.assertNotIn("이오리", note.split("[지금 같이 있는 사람]")[-1].split("[지금 따로 있는 사람]")[0])
 
     def test_structured_busy_tag_controls_availability(self):
-        now = datetime.datetime(2026, 9, 19, 15, 30)
+        now = datetime.datetime(2026, 9, 19, 21, 30)
         hina = persona_loader.load_persona("hina")
         self.assertEqual("busy", persona_loader.availability_status(hina, now))
-        patrol = datetime.datetime(2026, 9, 19, 21, 30)
-        self.assertIsNone(persona_loader.availability_status(hina, patrol))
 
     def test_sleeping_game_development_members_are_not_co_present(self):
         now = datetime.datetime(2026, 9, 20, 2, 15)

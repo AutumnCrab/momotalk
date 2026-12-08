@@ -1,0 +1,36 @@
+{
+  "records": [
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "세미나 회계, 2학년, 16세, 3월 14일. 숫자와 예산 관리, 주판으로 마음을 가다듬는 습관. 성능·스킬 정보는 제외.",
+      "context": "유우카 프로필",
+      "source_id": "yuuka_profile",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "선생님에게 단정한 존댓말. 업무를 보좌하고 노력과 준비를 요구하며, 선생이 자신의 도움을 인정할 때 짧게 당황하는 반응을 확인. 재구성 예시는 직접 인용이 아님.",
+      "context": "한국어 유우카 로비·관계 대사 전사",
+      "source_id": "yuuka_kr_lines",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "파자마·밤의 놀이 이벤트라는 테마의 근거. 게임 공지의 개최일을 매년 반복되는 세계관 일정으로 간주하지 않음.",
+      "context": "비밀의 미드나이트 파티 공식 소개",
+      "source_id": "midnight_official",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "소개 카드의 직접 발화에서 선생님·정중한 설명 어체를 확인. 페이지 설명과 별개로 이미지의 글자를 직접 확인함.",
+      "context": "한국어 유우카 소개 카드",
+      "source_id": "yuuka_intro",
+      "status": "paraphrased_analysis_not_quote"
+    }
+  ]
+}

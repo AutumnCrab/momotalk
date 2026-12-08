@@ -1,0 +1,16 @@
+{
+  "manifest": "batch_manifest.json",
+  "sha256": "41ebeb11678031047a713564a7e08316322ab8198b6ca71f5b78e7daa04648b5",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "yuuka: 원작 사실/말투/동행의 진위는 자동 검증만으로 확정되지 않습니다. 사람 검토가 필요합니다.",
+      "noa: 원작 사실/말투/동행의 진위는 자동 검증만으로 확정되지 않습니다. 사람 검토가 필요합니다.",
+      "koyuki: 원작 사실/말투/동행의 진위는 자동 검증만으로 확정되지 않습니다. 사람 검토가 필요합니다.",
+      "rio: 원작 사실/말투/동행의 진위는 자동 검증만으로 확정되지 않습니다. 사람 검토가 필요합니다."
+    ]
+  },
+  "registered": [],
+  "stage": "pre_registration_review_on_isolated_baseline19"
+}

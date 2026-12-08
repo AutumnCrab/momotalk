@@ -1,0 +1,44 @@
+{
+  "records": [
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "세미나 회장, 3학년, 17세, 6월 6일. 안전과 합리성을 중시하며 독특한 디자인 취향을 가짐.",
+      "context": "리오 프로필",
+      "source_id": "rio_profile",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "해설자의 평가를 사실로 복사하지 않고 게임 화면의 대사를 직접 읽음. 모모톡과 인연 화면 모두 선생/나/반말. 은신처와 생활 보조, 뜻밖의 가까움에 서툰 반응을 참고.",
+      "context": "리오 인연 스토리 리뷰에 포함된 실제 한국어 게임 화면",
+      "source_id": "rio_kr_capture",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "일본어/영어 일반 로비·메모리얼 대사에서 조용한 설명, 뜻이 예상보다 사적으로 들리면 뒤늦게 당황하는 변화, 돌봄을 받는 상황을 참고. 한국어 어체 판단은 실제 한국어 캡처를 우선.",
+      "context": "Rio voiceover",
+      "source_id": "rio_audio",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "밀레니엄 EXPO라는 기술 축제와 그 주변 사건의 공식 테마를 확인. 연간 반복 날짜·이 패치의 네 학생 역할·원격 참여 일정은 별도의 시뮬레이션 제안.",
+      "context": "Code: BOX 공식 이벤트 소개",
+      "source_id": "codebox_official",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "회장·3학년 설명과 차분한 반말의 소개 문장을 이미지에서 확인.",
+      "context": "한국어 리오 소개 카드",
+      "source_id": "rio_intro",
+      "status": "paraphrased_analysis_not_quote"
+    }
+  ]
+}

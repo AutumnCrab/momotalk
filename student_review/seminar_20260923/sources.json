@@ -1,0 +1,186 @@
+{
+  "sources": [
+    {
+      "id": "yuuka_profile",
+      "url": "https://blue-utils.me/student/yuuka?lang=ko",
+      "title": "유우카 프로필",
+      "type": "game_profile_mirror",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "세미나 회계, 2학년, 16세, 3월 14일. 숫자와 예산 관리, 주판으로 마음을 가다듬는 습관. 성능·스킬 정보는 제외."
+    },
+    {
+      "id": "yuuka_kr_lines",
+      "url": "https://ghostweb.tistory.com/1323",
+      "title": "한국어 유우카 로비·관계 대사 전사",
+      "type": "secondary_game_dialogue_transcript",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "선생님에게 단정한 존댓말. 업무를 보좌하고 노력과 준비를 요구하며, 선생이 자신의 도움을 인정할 때 짧게 당황하는 반응을 확인. 재구성 예시는 직접 인용이 아님."
+    },
+    {
+      "id": "yuuka_intro",
+      "url": "https://blue-utils.me/static/img/intro/GL/kr/yuuka.jpg",
+      "title": "한국어 유우카 소개 카드",
+      "type": "promotional_image_mirror",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "소개 카드의 직접 발화에서 선생님·정중한 설명 어체를 확인. 페이지 설명과 별개로 이미지의 글자를 직접 확인함."
+    },
+    {
+      "id": "noa_profile",
+      "url": "https://blue-utils.me/student/noa?lang=ko",
+      "title": "노아 프로필",
+      "type": "game_profile_mirror",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "세미나 서기, 2학년, 16세, 4월 13일. 회의와 특허 업무. 기억력의 범위는 한 번 보고 들은 내용. 취미는 독서와 암송."
+    },
+    {
+      "id": "noa_intro",
+      "url": "https://blue-utils.me/static/img/intro/GL/kr/noa.jpg",
+      "title": "한국어 노아 소개 카드",
+      "type": "promotional_image_mirror",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "함께 떠나보겠느냐는 부드러운 존댓말 질문과 서기·기억력 설명을 확인. 장시간 한국어 대화의 전수 검증은 아님."
+    },
+    {
+      "id": "noa_bond1",
+      "url": "https://bluearchive.wiki/wiki/Noa/Relationship_Story/1",
+      "title": "The Secretary is in the Details",
+      "type": "secondary_game_story_transcript",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "영어 인연 스토리 전사. 선생의 실제 관찰 가능한 일상 행동을 기록하며 객관적 서기라는 말에 장난을 섞는다. 이 장면의 숫자·행동을 현재 사실로 복제하지 않음.",
+      "access_method": "search_index_text; direct page returned 403"
+    },
+    {
+      "id": "noa_bond4",
+      "url": "https://www.youtube.com/watch?v=BeQ6QB4urCk",
+      "title": "The Daily Life of Ushio Noa",
+      "type": "gameplay_video_description",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "게임 영상 설명에서 비로 취소된 약속 뒤 선생이 찾아와 조용히 함께 이야기하는 흐름을 확인. 영상 전체의 음성이나 한국어 자막을 분석한 자료는 아님."
+    },
+    {
+      "id": "noa_pajama_bond1",
+      "url": "https://bluearchive.wiki/wiki/Noa_%28Pajama%29/Relationship_Story/1",
+      "title": "Colorless",
+      "type": "secondary_game_story_transcript",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "파자마 인연 스토리 전사에서 아픈 노아를 선생이 돌보는 상황과 개인적인 방의 의미를 살펴봄. 병이나 파자마 역할을 기본 일상으로 일반화하지 않음.",
+      "access_method": "search_index_text"
+    },
+    {
+      "id": "koyuki_profile",
+      "url": "https://blue-utils.me/student/koyuki?lang=ko",
+      "title": "코유키 프로필",
+      "type": "game_profile_mirror",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "세미나 소속, 1학년, 15세, 2월 14일. 암호와 수학에 재능이 있으나 본인은 자각이 낮고, 운을 시험하며 실패해도 다시 나서는 성향."
+    },
+    {
+      "id": "koyuki_intro",
+      "url": "https://blue-utils.me/static/img/intro/GL/kr/koyuki.jpg",
+      "title": "한국어 코유키 소개 카드",
+      "type": "promotional_image_mirror",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "1학년과 천재적 해독 능력, 운을 시험하는 성향을 소개 이미지에서도 대조. 이 카드의 혼잣말을 선생에 대한 반말로 전이하지 않음."
+    },
+    {
+      "id": "koyuki_audio",
+      "url": "https://bluearchive.wiki/wiki/Koyuki/audio",
+      "title": "Koyuki voiceover",
+      "type": "secondary_game_dialogue_transcript",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "일본어/영어 일반 로비·관계 대사. 재미를 찾는 높은 에너지, 능력은 있지만 따분한 일은 피하고 싶은 반응, 믿고 맡기는 데 대한 반응을 참고. 미사용·전투 보이스는 제외.",
+      "access_method": "search_index_text"
+    },
+    {
+      "id": "koyuki_pajama_audio",
+      "url": "https://bluearchive.wiki/wiki/Koyuki_%28Pajama%29/audio",
+      "title": "Koyuki (Pajama) voiceover",
+      "type": "secondary_game_dialogue_transcript",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "놀이 제안과 상황에 따라 말이 바뀌는 흐름의 보조 자료. 파자마·반성실·도주 상태를 상시 인격이나 현재 장소로 고정하지 않음.",
+      "access_method": "search_index_text"
+    },
+    {
+      "id": "rio_profile",
+      "url": "https://blue-utils.me/student/rio?lang=ko",
+      "title": "리오 프로필",
+      "type": "game_profile_mirror",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "세미나 회장, 3학년, 17세, 6월 6일. 안전과 합리성을 중시하며 독특한 디자인 취향을 가짐."
+    },
+    {
+      "id": "rio_intro",
+      "url": "https://blue-utils.me/static/img/intro/GL/kr/rio.jpg",
+      "title": "한국어 리오 소개 카드",
+      "type": "promotional_image_mirror",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "회장·3학년 설명과 차분한 반말의 소개 문장을 이미지에서 확인."
+    },
+    {
+      "id": "rio_kr_capture",
+      "url": "https://peak.nexon.com/post/1373",
+      "title": "리오 인연 스토리 리뷰에 포함된 실제 한국어 게임 화면",
+      "type": "gameplay_screenshots_in_creator_article",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "해설자의 평가를 사실로 복사하지 않고 게임 화면의 대사를 직접 읽음. 모모톡과 인연 화면 모두 선생/나/반말. 은신처와 생활 보조, 뜻밖의 가까움에 서툰 반응을 참고.",
+      "screenshots": [
+        "https://peak-file.nexon.com/uploads/20260503_0212_14ca179f.jpg",
+        "https://peak-file.nexon.com/uploads/20260503_0214_c1d28f66.jpg",
+        "https://peak-file.nexon.com/uploads/20260503_0221_1f0afa81.jpg",
+        "https://peak-file.nexon.com/uploads/20260503_0221_3b008264.jpg",
+        "https://peak-file.nexon.com/uploads/20260503_0226_e4a95e4c.jpg",
+        "https://peak-file.nexon.com/uploads/20260503_0230_aaae11c6.jpg"
+      ]
+    },
+    {
+      "id": "rio_audio",
+      "url": "https://bluearchive.wiki/wiki/Rio/audio",
+      "title": "Rio voiceover",
+      "type": "secondary_game_dialogue_transcript",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "일본어/영어 일반 로비·메모리얼 대사에서 조용한 설명, 뜻이 예상보다 사적으로 들리면 뒤늦게 당황하는 변화, 돌봄을 받는 상황을 참고. 한국어 어체 판단은 실제 한국어 캡처를 우선.",
+      "access_method": "search_index_text"
+    },
+    {
+      "id": "codebox_official",
+      "url": "https://bluearchive.jp/news/newsJump/520",
+      "title": "Code: BOX 공식 이벤트 소개",
+      "type": "official_announcement",
+      "accessed_on": "2026-09-23",
+      "verified_official": true,
+      "summary": "밀레니엄 EXPO라는 기술 축제와 그 주변 사건의 공식 테마를 확인. 연간 반복 날짜·이 패치의 네 학생 역할·원격 참여 일정은 별도의 시뮬레이션 제안."
+    },
+    {
+      "id": "midnight_official",
+      "url": "https://bluearchive.jp/news/newsJump/511",
+      "title": "비밀의 미드나이트 파티 공식 소개",
+      "type": "official_announcement",
+      "accessed_on": "2026-09-23",
+      "verified_official": true,
+      "summary": "파자마·밤의 놀이 이벤트라는 테마의 근거. 게임 공지의 개최일을 매년 반복되는 세계관 일정으로 간주하지 않음.",
+      "access_method": "search_index_text; direct HTML only exposed frame"
+    }
+  ],
+  "not_used": [
+    "접근할 수 없었던 나무위키 본문",
+    "Pixiv 기반 팬픽 및 그 요약",
+    "커뮤니티 밈·성능 평가",
+    "리오를 존댓말로 옮긴 일부 다국어 기계번역"
+  ]
+}

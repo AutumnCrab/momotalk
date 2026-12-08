@@ -14,7 +14,7 @@ from momotalk.paths import get_base_dir
 import datetime
 
 from PyQt5.QtWidgets import (
-    QWidget, QFrame, QLabel, QPushButton, QLineEdit, QVBoxLayout, QHBoxLayout,
+    QWidget, QFrame, QLabel, QPushButton, QLineEdit, QVBoxLayout, QHBoxLayout, QGridLayout,
     QScrollArea, QSizePolicy, QStackedWidget, QScroller, QScrollerProperties,
 )
 from PyQt5.QtCore import (
@@ -86,6 +86,19 @@ class _ElideLabel(QLabel):
         super().setText(fm.elidedText(self._full, Qt.ElideRight, self.width()))
 
 
+class _ScrollTopButton(QPushButton):
+    def paintEvent(self, event):
+        super().paintEvent(event)
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.Antialiasing)
+        painter.setPen(Qt.NoPen)
+        painter.setBrush(QColor("#90969C"))
+        painter.drawPolygon(QPolygonF([
+            QPointF(13, 6), QPointF(6.5, 12.5), QPointF(10.5, 12.5),
+            QPointF(10.5, 19), QPointF(15.5, 19), QPointF(15.5, 12.5), QPointF(19.5, 12.5),
+        ]))
+
+
 class _BounceScroll(QScrollArea):
     """스크롤바를 숨기고, 부드러운 휠 스크롤 + 끝에서 고무줄(바운스) 효과."""
     WHEEL_SCALE = 1.45   # 휠 한 칸당 스크롤 거리 배율(기본 1.0 대비 +45%)
@@ -96,6 +109,7 @@ class _BounceScroll(QScrollArea):
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self._anim = QPropertyAnimation(self.verticalScrollBar(), b"value", self)
         self._anim.setEasingCurve(QEasingCurve.OutCubic)
+        self._returning_to_top = False
         self._bounce = 0
         self._bounce_anim = QPropertyAnimation(self, b"bounce", self)
         self._bounce_anim.setEasingCurve(QEasingCurve.OutQuad)
@@ -112,6 +126,17 @@ class _BounceScroll(QScrollArea):
 
     bounce = pyqtProperty(int, fget=getBounce, fset=setBounce)
 
+    def scroll_to_top(self):
+        self._returning_to_top = True
+        self._anim.stop()
+        self._bounce_anim.stop()
+        self.setBounce(0)
+        QScroller.scroller(self.viewport()).stop()
+        self._anim.setDuration(320)
+        self._anim.setStartValue(self.verticalScrollBar().value())
+        self._anim.setEndValue(self.verticalScrollBar().minimum())
+        self._anim.start()
+
     def _start_bounce(self, direction):
         # direction: +1(위쪽 끝에서 아래로 당김) / -1(아래쪽 끝에서 위로 당김)
         if self._bounce_anim.state() == QPropertyAnimation.Running:
@@ -124,6 +149,7 @@ class _BounceScroll(QScrollArea):
         self._bounce_anim.start()
 
     def wheelEvent(self, e):
+        self._returning_to_top = False
         bar = self.verticalScrollBar()
         delta = e.angleDelta().y()
         if delta == 0:
@@ -515,7 +541,25 @@ class ChatWindow(QWidget):
             "color:%s;font-weight:bold;font-size:13px;padding:11px 14px;font-family:'%s';"
             % (theme.TEXT_DARK, theme.FONT_FAMILY)
         )
-        outer.addWidget(cap)
+        heading = QGridLayout()
+        heading.setContentsMargins(0, 0, 0, 0)
+        heading.setSpacing(0)
+        for column in range(3):
+            heading.setColumnStretch(column, 1)
+        heading.addWidget(cap, 0, 0, 1, 3)
+        top_button = _ScrollTopButton()
+        top_button.setObjectName("list_scroll_top")
+        top_button.setFixedSize(26, 26)
+        top_button.setCursor(Qt.PointingHandCursor)
+        top_button.setAccessibleName("학생 목록 맨 위로")
+        top_button.setToolTip("목록 맨 위로")
+        top_button.setStyleSheet(
+            "QPushButton{background:#E9ECEF;border:none;border-radius:13px;padding:0;}"
+            "QPushButton:hover{background:#DDE2E6;}"
+        )
+        top_button.hide()
+        heading.addWidget(top_button, 0, 1, Qt.AlignCenter)
+        outer.addLayout(heading)
 
         scroll = _BounceScroll()   # 우측 대화창과 같은 부드러운 스크롤 + 끝에서 바운스(스크롤바는 숨김)
         scroll.setWidgetResizable(True)
@@ -528,12 +572,22 @@ class ChatWindow(QWidget):
         v.setSpacing(0)
         scroll.setWidget(inner)
         outer.addWidget(scroll, 1)
+        bar = scroll.verticalScrollBar()
+
+        def update_top_button(*_):
+            returning = scroll._returning_to_top and scroll._anim.state() == QPropertyAnimation.Running
+            top_button.setVisible(bar.value() - bar.minimum() >= 180 and not returning)
+
+        bar.valueChanged.connect(update_top_button)
+        bar.rangeChanged.connect(update_top_button)
+        scroll._anim.stateChanged.connect(update_top_button)
+        top_button.clicked.connect(scroll.scroll_to_top)
         return page, v
 
     def _build_msg_page(self):
         page, v = self._list_scaffold("메시지", theme.LIST_BG)
         for ch in self.characters:
-            v.addWidget(self._char_row(ch, ch["snippet"], self._msg_rows,
+            v.addWidget(self._char_row(ch, "", self._msg_rows,
                                        snippet_store=self._msg_snippets, show_status=True))
         v.addStretch(1)
         self._msg_list_layout = v
@@ -834,8 +888,8 @@ class ChatWindow(QWidget):
         for c in self.characters:
             msgs = self.store.get(c["key"], [])
             lbl = self._msg_snippets.get(c["key"])
-            if lbl is not None and msgs:
-                lbl.setText(msgs[-1][1])
+            if lbl is not None:
+                lbl.setText(msgs[-1][1] if msgs else "")
             self._update_badge(c["key"])
 
         self._resort_msg_list()

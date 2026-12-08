@@ -1,0 +1,14 @@
+{
+  "manifest": "student_review/teaparty_20260923/batch_manifest.json",
+  "sha256": "4b2d28c28ae93c3025ed6f6314470684229edeb7c9120f2dcaea503cd70cc47e",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "mika: 원작 사실/말투/동행의 진위는 자동 검증만으로 확정되지 않습니다. 사람 검토가 필요합니다.",
+      "seia: 원작 사실/말투/동행의 진위는 자동 검증만으로 확정되지 않습니다. 사람 검토가 필요합니다.",
+      "nagisa: 원작 사실/말투/동행의 진위는 자동 검증만으로 확정되지 않습니다. 사람 검토가 필요합니다."
+    ]
+  },
+  "registered": []
+}

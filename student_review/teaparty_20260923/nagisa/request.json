@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "requested_name": "키리후지 나기사",
+  "key": "nagisa",
+  "status": "reviewed_sources_manual_draft",
+  "source_url": null,
+  "sources": [
+    {
+      "id": "nagisa_profile",
+      "title": "한국어 게임 프로필 미러: 키리후지 나기사",
+      "url": "https://blue-utils.me/student/nagisa?lang=ko",
+      "accessed_on": "2026-09-23",
+      "type": "secondary_or_rehost",
+      "access": "page_read",
+      "scope": "이름, 17세, 3학년, 7월 4일, 필리우스와 호스트, 찻잎·과자·정원 취미.",
+      "limitations": "게임 데이터 재게시 자료이며 퍼블리셔의 직접 페이지는 아니다.",
+      "verified_official": false
+    },
+    {
+      "id": "nagisa_audio",
+      "title": "나기사 게임 대사 전사",
+      "url": "https://bluearchive.wiki/wiki/Nagisa/audio",
+      "accessed_on": "2026-09-23",
+      "type": "secondary_or_rehost",
+      "access": "search_index_excerpt_read_direct_open_unavailable",
+      "scope": "공적인 품위, 샬레에서의 긴장 완화, 배려와 사적인 호의에 대한 어색함.",
+      "limitations": "일본어/영어 전사. 속마음·독백을 선생에게 실제로 보낸 메시지로 취급하지 않았다.",
+      "verified_official": false
+    },
+    {
+      "id": "summer_official",
+      "title": "공식 이벤트 안내: 夏空のやくそく",
+      "url": "https://bluearchive.jp/news/newsJump/571",
+      "accessed_on": "2026-09-23",
+      "type": "publisher",
+      "access": "search_index_official_text_read_direct_open_iframe_only",
+      "scope": "티파티 세 사람이 휴가지에서 함께 시간을 보내는 공식 이벤트 테마.",
+      "limitations": "연간 반복, 월, 기간, 앱의 구체적 장소와 일정은 모두 새 시뮬레이션 제안이다.",
+      "verified_official": true
+    }
+  ],
+  "source_records": [
+    {
+      "kind": "description",
+      "speaker": "",
+      "context": "게임 프로필",
+      "source_id": "nagisa_profile",
+      "text": "필리우스의 수장이자 티파티 호스트로서 공적인 체면과 책임을 의식한다. 찻잎과 과자, 정원 관리에 관심이 있다.",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "teacher_dialogue",
+      "speaker": "키리후지 나기사",
+      "context": "로비·관계 대사 분석",
+      "source_id": "nagisa_audio",
+      "text": "선생을 공손하게 대한다. 사적인 자리에서는 공적인 긴장을 조금 풀고 세심한 호의를 주고받는다.",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "monologue",
+      "speaker": "키리후지 나기사",
+      "context": "로비·메모리얼 속마음 구분",
+      "source_id": "nagisa_audio",
+      "text": "타인의 시선과 실수를 의식하는 내면은 성격 해석에만 사용한다. 속으로 한 말을 모모톡에 전부 쓰지 않는다.",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "",
+      "context": "휴식 테마",
+      "source_id": "summer_official",
+      "text": "친구들과 함께 쉬는 때도 있다. 항상 집무실 의자에 붙어 있는 인물로 만들지 않는다.",
+      "status": "paraphrased_analysis_not_quote"
+    }
+  ],
+  "research_priority": [
+    "공식 직접 대사",
+    "공식 스토리 행동",
+    "공식 프로필",
+    "신뢰할 수 있는 정리",
+    "나무위키 설명"
+  ],
+  "identity_checklist": [
+    "한국어/원문 이름",
+    "학원/동아리/역할",
+    "학년/나이/생일",
+    "기본 및 시즈널 버전",
+    "주요 관계"
+  ],
+  "canonical_boundary": "주간 시간표와 연간 반복 날짜는 simulation. 원작의 공식 시간표로 주장하지 않는다.",
+  "excluded_count": 0,
+  "user_supplied_name": "키리후지 나기사",
+  "normalization_note": "이름 변경 없음",
+  "source_mode": "manual_web_review_no_gemini_api"
+}

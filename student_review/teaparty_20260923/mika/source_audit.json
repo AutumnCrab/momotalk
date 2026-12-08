@@ -1,0 +1,44 @@
+{
+  "records": [
+    {
+      "kind": "description",
+      "speaker": "",
+      "context": "게임 프로필",
+      "source_id": "mika_profile",
+      "text": "전 파테르 수장이라는 이력과 현재의 학생 생활을 구별한다. 친구와의 수다와 액세서리에 관심이 있다.",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "teacher_dialogue",
+      "speaker": "미소노 미카",
+      "context": "로비·관계 대사 분석",
+      "source_id": "mika_audio",
+      "text": "선생에게 가까이 다가가고 장난을 건다. 진지한 호의를 받으면 밝은 응수 뒤에 망설임과 고마움이 드러난다.",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "teacher_dialogue",
+      "speaker": "미소노 미카",
+      "context": "한국어 전사 대조",
+      "source_id": "mika_kr_line",
+      "text": "선생님이라는 높임 호칭을 쓰면서 문장 끝은 친근한 반말로 말할 수 있다.",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "",
+      "context": "공동 활동 테마",
+      "source_id": "summer_official",
+      "text": "동료들과 함께 쉬는 상황이 가능하지만, 세 사람이 종일 같은 업무를 맡는다는 근거는 아니다.",
+      "status": "paraphrased_analysis_not_quote"
+    }
+  ],
+  "source_ids": [
+    "mika_profile",
+    "mika_audio",
+    "mika_kr_line",
+    "summer_official"
+  ],
+  "retained_direct_quote_words": 0,
+  "note": "직접 발화·독백·설명문을 분석 용도로 구분했다. 분석 메모는 원작의 직접 인용문이 아니다."
+}

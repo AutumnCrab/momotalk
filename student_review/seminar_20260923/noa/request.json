@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "requested_name": "우시오 노아",
+  "key": "noa",
+  "status": "sources_reviewed_for_draft",
+  "source_url": null,
+  "sources": [
+    {
+      "id": "noa_profile",
+      "url": "https://blue-utils.me/student/noa?lang=ko",
+      "title": "노아 프로필",
+      "type": "game_profile_mirror",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "세미나 서기, 2학년, 16세, 4월 13일. 회의와 특허 업무. 기억력의 범위는 한 번 보고 들은 내용. 취미는 독서와 암송."
+    },
+    {
+      "id": "noa_bond1",
+      "url": "https://bluearchive.wiki/wiki/Noa/Relationship_Story/1",
+      "title": "The Secretary is in the Details",
+      "type": "secondary_game_story_transcript",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "영어 인연 스토리 전사. 선생의 실제 관찰 가능한 일상 행동을 기록하며 객관적 서기라는 말에 장난을 섞는다. 이 장면의 숫자·행동을 현재 사실로 복제하지 않음.",
+      "access_method": "search_index_text; direct page returned 403"
+    },
+    {
+      "id": "noa_bond4",
+      "url": "https://www.youtube.com/watch?v=BeQ6QB4urCk",
+      "title": "The Daily Life of Ushio Noa",
+      "type": "gameplay_video_description",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "게임 영상 설명에서 비로 취소된 약속 뒤 선생이 찾아와 조용히 함께 이야기하는 흐름을 확인. 영상 전체의 음성이나 한국어 자막을 분석한 자료는 아님."
+    },
+    {
+      "id": "noa_pajama_bond1",
+      "url": "https://bluearchive.wiki/wiki/Noa_%28Pajama%29/Relationship_Story/1",
+      "title": "Colorless",
+      "type": "secondary_game_story_transcript",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "파자마 인연 스토리 전사에서 아픈 노아를 선생이 돌보는 상황과 개인적인 방의 의미를 살펴봄. 병이나 파자마 역할을 기본 일상으로 일반화하지 않음.",
+      "access_method": "search_index_text"
+    },
+    {
+      "id": "midnight_official",
+      "url": "https://bluearchive.jp/news/newsJump/511",
+      "title": "비밀의 미드나이트 파티 공식 소개",
+      "type": "official_announcement",
+      "accessed_on": "2026-09-23",
+      "verified_official": true,
+      "summary": "파자마·밤의 놀이 이벤트라는 테마의 근거. 게임 공지의 개최일을 매년 반복되는 세계관 일정으로 간주하지 않음.",
+      "access_method": "search_index_text; direct HTML only exposed frame"
+    },
+    {
+      "id": "noa_intro",
+      "url": "https://blue-utils.me/static/img/intro/GL/kr/noa.jpg",
+      "title": "한국어 노아 소개 카드",
+      "type": "promotional_image_mirror",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "함께 떠나보겠느냐는 부드러운 존댓말 질문과 서기·기억력 설명을 확인. 장시간 한국어 대화의 전수 검증은 아님."
+    }
+  ],
+  "source_records": [
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "세미나 서기, 2학년, 16세, 4월 13일. 회의와 특허 업무. 기억력의 범위는 한 번 보고 들은 내용. 취미는 독서와 암송.",
+      "context": "노아 프로필",
+      "source_id": "noa_profile",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "영어 인연 스토리 전사. 선생의 실제 관찰 가능한 일상 행동을 기록하며 객관적 서기라는 말에 장난을 섞는다. 이 장면의 숫자·행동을 현재 사실로 복제하지 않음.",
+      "context": "The Secretary is in the Details",
+      "source_id": "noa_bond1",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "게임 영상 설명에서 비로 취소된 약속 뒤 선생이 찾아와 조용히 함께 이야기하는 흐름을 확인. 영상 전체의 음성이나 한국어 자막을 분석한 자료는 아님.",
+      "context": "The Daily Life of Ushio Noa",
+      "source_id": "noa_bond4",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "파자마 인연 스토리 전사에서 아픈 노아를 선생이 돌보는 상황과 개인적인 방의 의미를 살펴봄. 병이나 파자마 역할을 기본 일상으로 일반화하지 않음.",
+      "context": "Colorless",
+      "source_id": "noa_pajama_bond1",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "파자마·밤의 놀이 이벤트라는 테마의 근거. 게임 공지의 개최일을 매년 반복되는 세계관 일정으로 간주하지 않음.",
+      "context": "비밀의 미드나이트 파티 공식 소개",
+      "source_id": "midnight_official",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "함께 떠나보겠느냐는 부드러운 존댓말 질문과 서기·기억력 설명을 확인. 장시간 한국어 대화의 전수 검증은 아님.",
+      "context": "한국어 노아 소개 카드",
+      "source_id": "noa_intro",
+      "status": "paraphrased_analysis_not_quote"
+    }
+  ],
+  "research_priority": [
+    "공식 직접 대사",
+    "공식 스토리 행동",
+    "공식 프로필",
+    "신뢰할 수 있는 정리",
+    "나무위키 설명"
+  ],
+  "identity_checklist": [
+    "한국어/원문 이름",
+    "학원/동아리/역할",
+    "학년/나이/생일",
+    "기본 및 시즈널 버전",
+    "주요 관계"
+  ],
+  "canonical_boundary": "주간 시간표와 연간 반복 날짜는 simulation. 원작의 공식 시간표로 주장하지 않는다.",
+  "excluded_count": 0,
+  "research_limits": [
+    "나무위키 직접 열람 실패: 접근했다고 주장하지 않음.",
+    "공식 한국어 대사의 전수 수집은 아님. 공개 한국어 카드/캡처와 일본어·영어 전사본의 근거 범위를 구분.",
+    "실시간 Gemini 호출 없이 요청된 학생 데이터를 작성하는 작업."
+  ]
+}

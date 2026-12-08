@@ -1,0 +1,36 @@
+{
+  "records": [
+    {
+      "kind": "description",
+      "speaker": "",
+      "context": "게임 프로필",
+      "source_id": "seia_profile",
+      "text": "독서와 수수께끼를 좋아한다. 회복 이후에는 자기 뜻을 드러내고 장난스러운 호기심을 보인다.",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "teacher_dialogue",
+      "speaker": "유리조노 세이아",
+      "context": "글로벌 대사 분석",
+      "source_id": "seia_audio",
+      "text": "낯선 일상을 선생과 알아가는 데 흥미가 있다. 예의 있는 말투 속에서 가벼운 시험과 장난을 건다.",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "teacher_dialogue",
+      "speaker": "유리조노 세이아",
+      "context": "한국어 소개 화면 직접 시각 확인",
+      "source_id": "seia_kr_capture",
+      "text": "화면에서 선생님 호칭과 존댓말을 확인했다. 해당 소개 문장을 그대로 few-shot에 복제하지 않는다.",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "",
+      "context": "생활 국면 선택",
+      "source_id": "seia_story_summary",
+      "text": "회복 이후의 일상으로 설정한다. 모르는 미래나 상대의 속마음을 확정적으로 예언하는 동작을 만들지 않는다.",
+      "status": "paraphrased_analysis_not_quote"
+    }
+  ]
+}

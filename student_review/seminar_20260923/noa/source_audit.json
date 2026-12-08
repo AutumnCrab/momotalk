@@ -1,0 +1,53 @@
+{
+  "records": [
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "세미나 서기, 2학년, 16세, 4월 13일. 회의와 특허 업무. 기억력의 범위는 한 번 보고 들은 내용. 취미는 독서와 암송.",
+      "context": "노아 프로필",
+      "source_id": "noa_profile",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "영어 인연 스토리 전사. 선생의 실제 관찰 가능한 일상 행동을 기록하며 객관적 서기라는 말에 장난을 섞는다. 이 장면의 숫자·행동을 현재 사실로 복제하지 않음.",
+      "context": "The Secretary is in the Details",
+      "source_id": "noa_bond1",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "게임 영상 설명에서 비로 취소된 약속 뒤 선생이 찾아와 조용히 함께 이야기하는 흐름을 확인. 영상 전체의 음성이나 한국어 자막을 분석한 자료는 아님.",
+      "context": "The Daily Life of Ushio Noa",
+      "source_id": "noa_bond4",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "파자마 인연 스토리 전사에서 아픈 노아를 선생이 돌보는 상황과 개인적인 방의 의미를 살펴봄. 병이나 파자마 역할을 기본 일상으로 일반화하지 않음.",
+      "context": "Colorless",
+      "source_id": "noa_pajama_bond1",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "파자마·밤의 놀이 이벤트라는 테마의 근거. 게임 공지의 개최일을 매년 반복되는 세계관 일정으로 간주하지 않음.",
+      "context": "비밀의 미드나이트 파티 공식 소개",
+      "source_id": "midnight_official",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "함께 떠나보겠느냐는 부드러운 존댓말 질문과 서기·기억력 설명을 확인. 장시간 한국어 대화의 전수 검증은 아님.",
+      "context": "한국어 노아 소개 카드",
+      "source_id": "noa_intro",
+      "status": "paraphrased_analysis_not_quote"
+    }
+  ],
+  "excluded": []
+}

@@ -10,7 +10,7 @@
        python test_persona.py hoshino --bday-own                  ("생일 축하해!" 만, 학생 자기 생일 날짜용)
        python test_persona.py hoshino --bday-teacher               ("오늘 내 생일이야!" 만, 선생님 생일 이벤트 자동 강제)
 
-주의: --dry 가 아니면 실제 Gemini API 를 호출한다(질문 수 × 학생 수 만큼 과금).
+주의: --dry 가 아니면 질문 수 × 학생 수만큼 API를 호출하며, 어체 위반이 검출된 응답에는 교정 호출이 최대 1회 추가된다.
 프롬프트 규칙을 크게 고친 직후에만 쓰는 걸 권장.
 
 취침/부재중이어도 그대로 응답을 받는다 — 실제 앱에서는 그 상태면 답장을 미루지만,
@@ -23,7 +23,9 @@ import datetime
 
 from momotalk import persona_loader
 from momotalk.student_registry import registered_keys
-from momotalk.gemini_client import load_config, parse_messages
+from momotalk.gemini_client import load_config, parse_messages, _sanitize_contents, correct_student_messages
+from momotalk.register_guard import enforce_register, register_policy
+from momotalk.persona_text_rules import last_request_text
 
 QUESTIONS = [
     "지금 어디야? 뭐해?",
@@ -53,7 +55,7 @@ BDAY_TEACHER_QUESTIONS = ["오늘 내 생일이야. 축하해줘!"]
 ALL_KEYS = registered_keys()
 
 
-def _call_gemini(api_key, model, system_prompt, contents):
+def _call_gemini(api_key, model, system_prompt, contents, temperature=0.9):
     """GeminiWorker 와 동일한 호출을 동기(블로킹)로 수행. QThread 없이 CLI 에서 쓰기 위함."""
     from google import genai
     from google.genai import types
@@ -61,17 +63,17 @@ def _call_gemini(api_key, model, system_prompt, contents):
     client = genai.Client(api_key=api_key)
     response = client.models.generate_content(
         model=model,
-        contents=contents,
+        contents=_sanitize_contents(contents),
         config=types.GenerateContentConfig(
             system_instruction=system_prompt,
             response_mime_type="application/json",
-            temperature=0.9,
+            temperature=temperature,
         ),
     )
     return parse_messages(getattr(response, "text", None))
 
 
-def _call_openai(api_key, model, system_prompt, contents):
+def _call_openai(api_key, model, system_prompt, contents, temperature=0.9):
     """OpenAIWorker 와 동일한 호출을 동기(블로킹)로 수행."""
     from openai import OpenAI
     from momotalk.openai_client import _to_openai_messages
@@ -81,16 +83,25 @@ def _call_openai(api_key, model, system_prompt, contents):
         model=model,
         messages=_to_openai_messages(system_prompt, contents),
         response_format={"type": "json_object"},
-        temperature=0.9,
+        temperature=temperature,
     )
     return parse_messages(response.choices[0].message.content)
 
 
-def _call_llm(cfg, system_prompt, contents):
+def _call_llm(cfg, system_prompt, contents, char_key=None):
     """config.json 의 provider 에 맞춰 Gemini/OpenAI 중 하나를 동기 호출."""
     if cfg.get("provider") == "openai":
-        return _call_openai(cfg.get("openai_api_key", ""), cfg.get("openai_model", ""), system_prompt, contents)
-    return _call_gemini(cfg.get("gemini_api_key", ""), cfg.get("model", ""), system_prompt, contents)
+        call, api_key, model = _call_openai, cfg.get("openai_api_key", ""), cfg.get("openai_model", "")
+    else:
+        call, api_key, model = _call_gemini, cfg.get("gemini_api_key", ""), cfg.get("model", "")
+    messages = call(api_key, model, system_prompt, contents)
+    if not char_key:
+        return messages
+    context_text = last_request_text(contents)
+    messages = correct_student_messages(char_key, messages, context_text=context_text)
+    policy = register_policy(persona_loader.load_persona(char_key))
+    return enforce_register(policy, messages, lambda prompt, history: correct_student_messages(
+        char_key, call(api_key, model, prompt, history, temperature=0), context_text=context_text))
 
 
 def _status_label(persona, now):
@@ -206,7 +217,7 @@ def main():
                 print("  (--dry 모드: API 호출 안 함)")
                 continue
             try:
-                messages = _call_llm(cfg, system_prompt, contents)
+                messages = _call_llm(cfg, system_prompt, contents, char_key=key)
             except Exception as e:
                 print("  [API 오류] %r" % (e,))
                 continue

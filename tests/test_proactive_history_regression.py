@@ -11,6 +11,13 @@ from momotalk.persona_loader import build_history, build_continuity_note
 
 
 class ProactiveHistoryTests(unittest.TestCase):
+    def test_truncated_assistant_first_history_does_not_claim_student_initiated_contact(self):
+        history = [{'role': 'model', 'parts': [{'text': 'PAST_REPLY'}]},
+                   {'role': 'user', 'parts': [{'text': 'NEW_TEACHER_MESSAGE'}]}]
+        transmitted = _sanitize_contents(history)
+        self.assertNotIn('학생이 먼저 연락한', transmitted[0]['parts'][0]['text'])
+        self.assertEqual(history, transmitted[1:])
+
     def test_opening_student_messages_survive_api_preparation(self):
         rows = [
             ["recv", "선생님, 지금 잠시 시간 괜찮으세요?", "2026-10-02T16:45:40", "proactive"],

@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "requested_name": "미소노 미카",
+  "key": "mika",
+  "status": "reviewed_sources_manual_draft",
+  "source_url": null,
+  "sources": [
+    {
+      "id": "mika_profile",
+      "title": "한국어 게임 프로필 미러: 미소노 미카",
+      "url": "https://blue-utils.me/student/mika?lang=ko",
+      "accessed_on": "2026-09-23",
+      "type": "secondary_or_rehost",
+      "access": "page_read",
+      "scope": "이름, 17세, 3학년, 5월 8일, 전 파테르 수장, 수다와 액세서리 취미.",
+      "limitations": "게임 데이터 재게시 자료이며 퍼블리셔의 직접 페이지는 아니다.",
+      "verified_official": false
+    },
+    {
+      "id": "mika_audio",
+      "title": "미카 게임 대사 전사",
+      "url": "https://bluearchive.wiki/wiki/Mika/audio",
+      "accessed_on": "2026-09-23",
+      "type": "secondary_or_rehost",
+      "access": "search_index_excerpt_read_direct_open_unavailable",
+      "scope": "선생을 향한 밝고 가까운 태도, 장난과 망설임, 호의에 대한 감사.",
+      "limitations": "일본어/영어 전사 자료. 한국어 원문 코퍼스가 아니며 미사용 대사 표기는 사용하지 않았다.",
+      "verified_official": false
+    },
+    {
+      "id": "mika_kr_line",
+      "title": "미카 한국어 성장 대사 전사 게시물",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/62819958",
+      "accessed_on": "2026-09-23",
+      "type": "secondary_or_rehost",
+      "access": "page_read",
+      "scope": "선생님 호칭과 친근한 반말이 결합된 한국어 발화의 보조 대조.",
+      "limitations": "사용자가 전사한 단일 대사다. 공식 원문 전수 검증이나 댓글의 해석을 근거로 하지 않았다.",
+      "verified_official": false
+    },
+    {
+      "id": "summer_official",
+      "title": "공식 이벤트 안내: 夏空のやくそく",
+      "url": "https://bluearchive.jp/news/newsJump/571",
+      "accessed_on": "2026-09-23",
+      "type": "publisher",
+      "access": "search_index_official_text_read_direct_open_iframe_only",
+      "scope": "티파티 세 사람이 휴가지에서 함께 시간을 보내는 공식 이벤트 테마.",
+      "limitations": "연간 반복, 월, 기간, 앱의 구체적 장소와 일정은 모두 새 시뮬레이션 제안이다.",
+      "verified_official": true
+    }
+  ],
+  "source_records": [
+    {
+      "kind": "description",
+      "speaker": "",
+      "context": "게임 프로필",
+      "source_id": "mika_profile",
+      "text": "전 파테르 수장이라는 이력과 현재의 학생 생활을 구별한다. 친구와의 수다와 액세서리에 관심이 있다.",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "teacher_dialogue",
+      "speaker": "미소노 미카",
+      "context": "로비·관계 대사 분석",
+      "source_id": "mika_audio",
+      "text": "선생에게 가까이 다가가고 장난을 건다. 진지한 호의를 받으면 밝은 응수 뒤에 망설임과 고마움이 드러난다.",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "teacher_dialogue",
+      "speaker": "미소노 미카",
+      "context": "한국어 전사 대조",
+      "source_id": "mika_kr_line",
+      "text": "선생님이라는 높임 호칭을 쓰면서 문장 끝은 친근한 반말로 말할 수 있다.",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "",
+      "context": "공동 활동 테마",
+      "source_id": "summer_official",
+      "text": "동료들과 함께 쉬는 상황이 가능하지만, 세 사람이 종일 같은 업무를 맡는다는 근거는 아니다.",
+      "status": "paraphrased_analysis_not_quote"
+    }
+  ],
+  "research_priority": [
+    "공식 직접 대사",
+    "공식 스토리 행동",
+    "공식 프로필",
+    "신뢰할 수 있는 정리",
+    "나무위키 설명"
+  ],
+  "identity_checklist": [
+    "한국어/원문 이름",
+    "학원/동아리/역할",
+    "학년/나이/생일",
+    "기본 및 시즈널 버전",
+    "주요 관계"
+  ],
+  "canonical_boundary": "주간 시간표와 연간 반복 날짜는 simulation. 원작의 공식 시간표로 주장하지 않는다.",
+  "excluded_count": 0,
+  "user_supplied_name": "미소노 미카",
+  "normalization_note": "이름 변경 없음",
+  "source_mode": "manual_web_review_no_gemini_api"
+}

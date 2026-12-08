@@ -5,9 +5,18 @@ chat_history.json
 event_dates.json
 proactive_state.json
 ui_state.json
+notify_state.json
+.env
+.env.*
+!.env.example
 
 # ── 백업본 (build_exe.bat이 만드는 임시 백업 + 수동 백업) ──
 _backup_*.json
+_backup/
+work/
+*_history.json
+*_state.json
+*.log
 
 # ── 실행 로그 (pythonw로 실행되면 콘솔이 없어서 파일로 남김) ──
 momotalk.log
@@ -27,8 +36,3 @@ venv/
 .vscode/
 .DS_Store
 Thumbs.db
-
-# Local backups, research and temporary work are not release sources.
-_backup/
-work/
-student_review/

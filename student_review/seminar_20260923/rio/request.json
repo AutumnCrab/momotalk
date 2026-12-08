@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "requested_name": "츠카츠키 리오",
+  "key": "rio",
+  "status": "sources_reviewed_for_draft",
+  "source_url": null,
+  "sources": [
+    {
+      "id": "rio_profile",
+      "url": "https://blue-utils.me/student/rio?lang=ko",
+      "title": "리오 프로필",
+      "type": "game_profile_mirror",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "세미나 회장, 3학년, 17세, 6월 6일. 안전과 합리성을 중시하며 독특한 디자인 취향을 가짐."
+    },
+    {
+      "id": "rio_kr_capture",
+      "url": "https://peak.nexon.com/post/1373",
+      "title": "리오 인연 스토리 리뷰에 포함된 실제 한국어 게임 화면",
+      "type": "gameplay_screenshots_in_creator_article",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "해설자의 평가를 사실로 복사하지 않고 게임 화면의 대사를 직접 읽음. 모모톡과 인연 화면 모두 선생/나/반말. 은신처와 생활 보조, 뜻밖의 가까움에 서툰 반응을 참고.",
+      "screenshots": [
+        "https://peak-file.nexon.com/uploads/20260503_0212_14ca179f.jpg",
+        "https://peak-file.nexon.com/uploads/20260503_0214_c1d28f66.jpg",
+        "https://peak-file.nexon.com/uploads/20260503_0221_1f0afa81.jpg",
+        "https://peak-file.nexon.com/uploads/20260503_0221_3b008264.jpg",
+        "https://peak-file.nexon.com/uploads/20260503_0226_e4a95e4c.jpg",
+        "https://peak-file.nexon.com/uploads/20260503_0230_aaae11c6.jpg"
+      ]
+    },
+    {
+      "id": "rio_audio",
+      "url": "https://bluearchive.wiki/wiki/Rio/audio",
+      "title": "Rio voiceover",
+      "type": "secondary_game_dialogue_transcript",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "일본어/영어 일반 로비·메모리얼 대사에서 조용한 설명, 뜻이 예상보다 사적으로 들리면 뒤늦게 당황하는 변화, 돌봄을 받는 상황을 참고. 한국어 어체 판단은 실제 한국어 캡처를 우선.",
+      "access_method": "search_index_text"
+    },
+    {
+      "id": "codebox_official",
+      "url": "https://bluearchive.jp/news/newsJump/520",
+      "title": "Code: BOX 공식 이벤트 소개",
+      "type": "official_announcement",
+      "accessed_on": "2026-09-23",
+      "verified_official": true,
+      "summary": "밀레니엄 EXPO라는 기술 축제와 그 주변 사건의 공식 테마를 확인. 연간 반복 날짜·이 패치의 네 학생 역할·원격 참여 일정은 별도의 시뮬레이션 제안."
+    },
+    {
+      "id": "rio_intro",
+      "url": "https://blue-utils.me/static/img/intro/GL/kr/rio.jpg",
+      "title": "한국어 리오 소개 카드",
+      "type": "promotional_image_mirror",
+      "accessed_on": "2026-09-23",
+      "verified_official": false,
+      "summary": "회장·3학년 설명과 차분한 반말의 소개 문장을 이미지에서 확인."
+    }
+  ],
+  "source_records": [
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "세미나 회장, 3학년, 17세, 6월 6일. 안전과 합리성을 중시하며 독특한 디자인 취향을 가짐.",
+      "context": "리오 프로필",
+      "source_id": "rio_profile",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "해설자의 평가를 사실로 복사하지 않고 게임 화면의 대사를 직접 읽음. 모모톡과 인연 화면 모두 선생/나/반말. 은신처와 생활 보조, 뜻밖의 가까움에 서툰 반응을 참고.",
+      "context": "리오 인연 스토리 리뷰에 포함된 실제 한국어 게임 화면",
+      "source_id": "rio_kr_capture",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "일본어/영어 일반 로비·메모리얼 대사에서 조용한 설명, 뜻이 예상보다 사적으로 들리면 뒤늦게 당황하는 변화, 돌봄을 받는 상황을 참고. 한국어 어체 판단은 실제 한국어 캡처를 우선.",
+      "context": "Rio voiceover",
+      "source_id": "rio_audio",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "밀레니엄 EXPO라는 기술 축제와 그 주변 사건의 공식 테마를 확인. 연간 반복 날짜·이 패치의 네 학생 역할·원격 참여 일정은 별도의 시뮬레이션 제안.",
+      "context": "Code: BOX 공식 이벤트 소개",
+      "source_id": "codebox_official",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "회장·3학년 설명과 차분한 반말의 소개 문장을 이미지에서 확인.",
+      "context": "한국어 리오 소개 카드",
+      "source_id": "rio_intro",
+      "status": "paraphrased_analysis_not_quote"
+    }
+  ],
+  "research_priority": [
+    "공식 직접 대사",
+    "공식 스토리 행동",
+    "공식 프로필",
+    "신뢰할 수 있는 정리",
+    "나무위키 설명"
+  ],
+  "identity_checklist": [
+    "한국어/원문 이름",
+    "학원/동아리/역할",
+    "학년/나이/생일",
+    "기본 및 시즈널 버전",
+    "주요 관계"
+  ],
+  "canonical_boundary": "주간 시간표와 연간 반복 날짜는 simulation. 원작의 공식 시간표로 주장하지 않는다.",
+  "excluded_count": 0,
+  "research_limits": [
+    "나무위키 직접 열람 실패: 접근했다고 주장하지 않음.",
+    "공식 한국어 대사의 전수 수집은 아님. 공개 한국어 카드/캡처와 일본어·영어 전사본의 근거 범위를 구분.",
+    "실시간 Gemini 호출 없이 요청된 학생 데이터를 작성하는 작업."
+  ]
+}

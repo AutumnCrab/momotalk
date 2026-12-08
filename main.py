@@ -507,17 +507,56 @@ class MomoApp:
 
 
     def on_message(self, char_key, messages, reason="unknown"):
-        messages = correct_student_messages(char_key, messages)
+        persona = persona_loader.load_persona(char_key)
+        context_text = persona_loader.latest_teacher_input(self.store.get(char_key, [])) if reason in ('live', 'wake') else ''
+        messages = correct_student_messages(char_key, messages, context_text=context_text)
+        if reason in persona_loader.NON_DIALOGUE_REASONS:
+            policy = persona_loader.register_policy(persona)
+            if policy and policy['mode'] == 'informal':
+                fallback = {'지금은 답장하기 어려워요.': '지금은 답장하기 어려워.',
+                            '잠시 후 다시 말 걸어줘요.': '잠시 후 다시 말 걸어줘.'}
+                messages = [fallback.get(text, text) for text in messages]
+            elif policy and (policy['formal_declaratives'] or policy['formal_register']):
+                fallback = {'지금은 답장하기 어려워요.': '지금은 답장하기 어렵습니다.',
+                            '잠시 후 다시 말 걸어줘요.': '잠시 후 다시 말 걸어주십시오.' if policy['formal_register'] else '잠시 후 다시 말 걸어주세요.'}
+                messages = [fallback.get(text, text) for text in messages]
+        if reason in ("live", "wake"):
+            delivery_now = datetime.datetime.now()
+            messages = persona_loader.filter_repeated_nickname_reactions(
+                persona, self.store.get(char_key, []), messages, now=delivery_now)
+            messages = persona_loader.filter_unconfirmed_waiting_acknowledgements(
+                persona, self.store.get(char_key, []), messages, now=delivery_now)
+            messages = persona_loader.filter_overstated_casual_reactions(
+                persona, self.store.get(char_key, []), messages)
+            messages = persona_loader.filter_reply_state_mistakes(
+                persona, self.store.get(char_key, []), messages)
         # 어떤 경로로든(선톡/기상답장/기념일 등이 겹치는 등) 방금 배달한 것과 완전히 같은
         # 메시지 묶음이 짧은 시간 안에 다시 들어오면 중복으로 보고 무시한다.
         now_ts = time.time()
         batch = tuple(messages)
+        if reason == "event" and batch:
+            # 기념일 발송은 몇 시간 전 일반 답장을 복사해도 새 메시지로 전달하지 않는다.
+            today = datetime.datetime.now().date().isoformat()
+            recent = []
+            for row in self.store.get(char_key, []):
+                if row[0] != "recv" or len(row) < 3 or not str(row[2]).startswith(today):
+                    recent = []
+                    continue
+                recent = (recent + [row[1]])[-len(batch):]
+                if tuple(recent) == batch:
+                    print("[모모톡] 오늘 이미 전달한 기념일 대사 묶음 → 무시:", char_key)
+                    return
         last = self._last_delivered.get(char_key)
-        if last is not None and last[0] == batch and (now_ts - last[1]) < self.DEDUPE_WINDOW_SEC:
+        failure_notice = reason in ('live_failed', 'live_timeout', 'wake_failed', 'wake_timeout')
+        request_id = next((tuple(row[:3]) for row in reversed(self.store.get(char_key, []))
+                           if row[0] == 'send'), None) if failure_notice else None
+        # A new request needs its own error notice; duplicate callbacks for one request do not.
+        same_request = not failure_notice or (last is not None and len(last) > 2 and last[2] == request_id)
+        if last is not None and last[0] == batch and same_request and (now_ts - last[1]) < self.DEDUPE_WINDOW_SEC:
             print("[모모톡] 중복 메시지 감지 → 무시:", char_key, "| 이유:", reason,
                   "| 이전 배달과의 간격: %.1f초" % (now_ts - last[1]))
             return
-        self._last_delivered[char_key] = (batch, now_ts)
+        self._last_delivered[char_key] = (batch, now_ts, request_id)
         self._last_spoken[char_key] = now_ts   # 선톡 쿨다운 판정용
 
         idle = (len(self._msg_queue) == 0 and not self._delivering)
@@ -626,6 +665,8 @@ class MomoApp:
             self._queue_pending(char_key, now, reason=status)   # 취침/부재중: 호출 안 하고 대기함에 저장
             return
 
+        if persona_loader.mark_request_end(self.store.get(char_key, [])):
+            self._save_history()
         WorkerCls, api_key, model = self._provider_worker_args()
         if not api_key:
             self.on_message(char_key, ["(config.json 에 API 키를 넣어주세요.)"], reason="live_error")
@@ -809,6 +850,7 @@ class MomoApp:
             self._process_next_wake()
             return
         self.pending[char_key] = []
+        persona_loader.mark_request_end(self.store.get(char_key, []))
         self._save_history()
 
         WorkerCls, api_key, model = self._provider_worker_args()
@@ -1028,7 +1070,7 @@ class MomoApp:
 
         persona = persona_loader.load_persona(char_key)
         schedule_context = persona_loader.recent_schedule_context(persona, now, hours=12) if persona else ""
-        proactive_note = persona_loader.build_proactive_note(activity_desc, schedule_context)
+        proactive_note = persona_loader.build_proactive_note(activity_desc, schedule_context, persona=persona)
         # 선톡은 대화 원문(build_history)을 넘기지 않는다 — 73분 전 실시간답장 문구를
         # 그대로 재활용해 반복하는 사고가 실제로 있었음(라이브 확인됨). 애정도/기억은
         # chat_history.json 파일엔 그대로 남으니, 다음 실시간 답장 때는 정상적으로 다시 쓰인다.
@@ -1147,6 +1189,13 @@ class MomoApp:
             self._send_event_message(key, ev)
 
     def _send_event_message(self, char_key, ev):
+        now = datetime.datetime.now()
+        today = now.date().isoformat()
+        # 기존 기록을 사용해 재시작 뒤에도 같은 날 기념일 톡을 다시 생성하지 않는다.
+        if any(row[0] == "recv" and len(row) > 3 and row[3] == "event"
+               and str(row[2]).startswith(today) for row in self.store.get(char_key, [])):
+            ev["sent"] = True
+            return
         WorkerCls, api_key, model = self._provider_worker_args()
         if not api_key:
             ev["sent"] = True
@@ -1156,8 +1205,13 @@ class MomoApp:
         note = persona_loader.build_event_note(
             ev["kind"], ev.get("extra"), persona=persona, already_sent=ev.get("sent", False)
         )
+        proactive_note = (
+            "[기념일 선톡] 선생님이 새 메시지를 보낸 상황이 아니다. 오늘의 기념일을 계기로 네가 먼저 연락한다."
+            " 예전 질문에 다시 답하거나 답장받았다고 감사하지 않는다. 현재 시각·활동에 맞는 새 인사나 화제를 꺼낸다."
+        )
+        # 일반 선톡과 같이 과거 대사를 현재 요청으로 재생하지 않는다. 실제 답장 경로는 기록을 유지한다.
         system_prompt, contents = persona_loader.assemble(
-            char_key, self.store.get(char_key, []), now=datetime.datetime.now(), event_note=note
+            char_key, [], now=now, event_note=note, proactive_note=proactive_note
         )
         if system_prompt is None:
             ev["sent"] = True
@@ -1191,7 +1245,8 @@ class MomoApp:
             return
         print("[기념일 메시지 실패]", char_key, error)
         self.state.end(char_key)
-        self._retry_event_if_possible(char_key)
+        if error != "REGISTER_CORRECTION_FAILED":
+            self._retry_event_if_possible(char_key)
 
     def _check_event_timeout(self, worker, char_key):
         if worker not in self._workers:

@@ -1,0 +1,15 @@
+{
+  "registered": [
+    "yuuka",
+    "noa",
+    "koyuki",
+    "rio"
+  ],
+  "backup": "isolated_validation_project/student_backups/20260922_172604_804330_batch",
+  "restart_required": true,
+  "annual_events_activated": 0,
+  "review_sha256": "41ebeb11678031047a713564a7e08316322ab8198b6ca71f5b78e7daa04648b5",
+  "approval_origin": "User explicitly requested these four students. Assistant reviewed their candidates, registered against an isolated 19-student baseline, then merged the exact approved output into the deliverable work copy.",
+  "human_review_claim": false,
+  "live_app_modified": false
+}

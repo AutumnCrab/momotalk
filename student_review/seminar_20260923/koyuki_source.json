@@ -1,0 +1,44 @@
+{
+  "records": [
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "세미나 소속, 1학년, 15세, 2월 14일. 암호와 수학에 재능이 있으나 본인은 자각이 낮고, 운을 시험하며 실패해도 다시 나서는 성향.",
+      "context": "코유키 프로필",
+      "source_id": "koyuki_profile",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "일본어/영어 일반 로비·관계 대사. 재미를 찾는 높은 에너지, 능력은 있지만 따분한 일은 피하고 싶은 반응, 믿고 맡기는 데 대한 반응을 참고. 미사용·전투 보이스는 제외.",
+      "context": "Koyuki voiceover",
+      "source_id": "koyuki_audio",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "놀이 제안과 상황에 따라 말이 바뀌는 흐름의 보조 자료. 파자마·반성실·도주 상태를 상시 인격이나 현재 장소로 고정하지 않음.",
+      "context": "Koyuki (Pajama) voiceover",
+      "source_id": "koyuki_pajama_audio",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "파자마·밤의 놀이 이벤트라는 테마의 근거. 게임 공지의 개최일을 매년 반복되는 세계관 일정으로 간주하지 않음.",
+      "context": "비밀의 미드나이트 파티 공식 소개",
+      "source_id": "midnight_official",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "research_notes",
+      "text": "1학년과 천재적 해독 능력, 운을 시험하는 성향을 소개 이미지에서도 대조. 이 카드의 혼잣말을 선생에 대한 반말로 전이하지 않음.",
+      "context": "한국어 코유키 소개 카드",
+      "source_id": "koyuki_intro",
+      "status": "paraphrased_analysis_not_quote"
+    }
+  ]
+}

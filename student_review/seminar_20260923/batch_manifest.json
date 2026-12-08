@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "pending_review",
+  "students": [
+    {
+      "key": "yuuka",
+      "name": "하야세 유우카",
+      "candidate": "yuuka/candidate.json",
+      "sha256": "2f494ccf254f54d5975d20199e5ee655e53418564f028b5eb0094b9dff54f112"
+    },
+    {
+      "key": "noa",
+      "name": "우시오 노아",
+      "candidate": "noa/candidate.json",
+      "sha256": "d784588cbd5bca65a63d895f42293b124055f317654aa6490ebe10fb7bde56ad"
+    },
+    {
+      "key": "koyuki",
+      "name": "쿠로사키 코유키",
+      "candidate": "koyuki/candidate.json",
+      "sha256": "d35791ded8d98b77e93418692a20e0fffbe8c844623794e05de00a86cf1d36c4"
+    },
+    {
+      "key": "rio",
+      "name": "츠카츠키 리오",
+      "candidate": "rio/candidate.json",
+      "sha256": "5330aaeed3a86fa1d8a00a9239fc6633a19b0156973cc3df5be4c7c679e1a655"
+    }
+  ]
+}

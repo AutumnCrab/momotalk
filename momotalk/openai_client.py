@@ -13,7 +13,9 @@ import time
 
 from PyQt5.QtCore import QThread, pyqtSignal
 
-from .gemini_client import parse_messages, MAX_ATTEMPTS, RETRY_DELAY_SEC
+from .gemini_client import parse_messages, MAX_ATTEMPTS, RETRY_DELAY_SEC, correct_student_messages
+from .register_guard import enforce_register, register_policy
+from .persona_text_rules import last_request_text
 
 DEFAULT_MODEL = "gpt-4o-mini"
 
@@ -43,6 +45,9 @@ class OpenAIWorker(QThread):
         self.model = model or DEFAULT_MODEL
         self.system_prompt = system_prompt
         self.contents = contents
+        self._context_text = last_request_text(contents)
+        from .persona_loader import load_persona
+        self._register_policy = register_policy(load_persona(char_key))
 
     def run(self):
         # DNS 조회 실패 같은 순간적인 네트워크 오류는 재시도하면 대부분 바로 풀린다.
@@ -62,6 +67,21 @@ class OpenAIWorker(QThread):
                 messages = parse_messages(text)
                 if not messages:
                     self.failed.emit(self.char_key, "빈 응답")
+                    return
+                messages = correct_student_messages(self.char_key, messages, context_text=getattr(self, '_context_text', ''))
+
+                def rewrite(prompt, contents):
+                    repaired = client.chat.completions.create(
+                        model=self.model, messages=_to_openai_messages(prompt, contents),
+                        response_format={"type": "json_object"}, temperature=0)
+                    return correct_student_messages(
+                        self.char_key, parse_messages(repaired.choices[0].message.content),
+                        context_text=getattr(self, '_context_text', ''))
+
+                try:
+                    messages = enforce_register(self._register_policy, messages, rewrite)
+                except Exception:
+                    self.failed.emit(self.char_key, "REGISTER_CORRECTION_FAILED")
                     return
                 self.done.emit(self.char_key, messages)
                 return

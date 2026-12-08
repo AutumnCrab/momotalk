@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "requested_name": "유리조노 세이아",
+  "key": "seia",
+  "status": "reviewed_sources_manual_draft",
+  "source_url": null,
+  "sources": [
+    {
+      "id": "seia_profile",
+      "title": "한국어 게임 프로필 미러: 유리조노 세이아",
+      "url": "https://blue-utils.me/student/seia?lang=ko",
+      "accessed_on": "2026-09-23",
+      "type": "secondary_or_rehost",
+      "access": "page_read",
+      "scope": "이름, 17세, 3학년, 9월 29일, 상투스, 독서와 수수께끼, 회복 뒤 호기심과 장난기.",
+      "limitations": "게임 데이터 미러. 모든 스토리 시점과 공식 한국어 대사를 확인한 것은 아니다.",
+      "verified_official": false
+    },
+    {
+      "id": "seia_audio",
+      "title": "세이아 게임 대사 전사와 글로벌 별도 음성 구분",
+      "url": "https://bluearchive.wiki/wiki/Seia/audio",
+      "accessed_on": "2026-09-23",
+      "type": "secondary_or_rehost",
+      "access": "search_index_excerpt_read_direct_open_unavailable",
+      "scope": "JP/GL 발화 차이, 낯선 경험에 대한 관심, 장난과 감사, 선생을 더 알아가려는 태도.",
+      "limitations": "글로벌과 일본판 어체가 다르다. 일본판 반말을 한국어의 기본 말투로 이식하지 않았다.",
+      "verified_official": false
+    },
+    {
+      "id": "seia_kr_capture",
+      "title": "한국어 모집 소개 화면 재게시 캡처",
+      "url": "https://kuroehanakoit.tistory.com/44",
+      "accessed_on": "2026-09-23",
+      "type": "secondary_or_rehost",
+      "access": "linked_image_visually_read",
+      "scope": "한국어 화면의 선생님 호칭과 존댓말, 생일 9월 29일을 직접 확인.",
+      "limitations": "영상 캡처 재게시물이다. 해당 화면만 확인했으며 블로그의 성능·성우·밈 해설은 사용하지 않았다.",
+      "verified_official": false
+    },
+    {
+      "id": "seia_story_summary",
+      "title": "세이아 프로필·행적 정리",
+      "url": "https://bluearchive.wiki/wiki/Seia",
+      "accessed_on": "2026-09-23",
+      "type": "secondary_or_rehost",
+      "access": "search_index_excerpt_read",
+      "scope": "회복 이후의 생활 국면과 예지에 의존하지 않는 현재 행동을 기본 시점으로 잡는 데 참고.",
+      "limitations": "2차 정리 자료. 미래예지의 현재 사용 가능 여부를 과장하지 않는 보수적인 시점 선택이다.",
+      "verified_official": false
+    },
+    {
+      "id": "summer_official",
+      "title": "공식 이벤트 안내: 夏空のやくそく",
+      "url": "https://bluearchive.jp/news/newsJump/571",
+      "accessed_on": "2026-09-23",
+      "type": "publisher",
+      "access": "search_index_official_text_read_direct_open_iframe_only",
+      "scope": "티파티 세 사람이 휴가지에서 함께 시간을 보내는 공식 이벤트 테마.",
+      "limitations": "연간 반복, 월, 기간, 앱의 구체적 장소와 일정은 모두 새 시뮬레이션 제안이다.",
+      "verified_official": true
+    }
+  ],
+  "source_records": [
+    {
+      "kind": "description",
+      "speaker": "",
+      "context": "게임 프로필",
+      "source_id": "seia_profile",
+      "text": "독서와 수수께끼를 좋아한다. 회복 이후에는 자기 뜻을 드러내고 장난스러운 호기심을 보인다.",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "teacher_dialogue",
+      "speaker": "유리조노 세이아",
+      "context": "글로벌 대사 분석",
+      "source_id": "seia_audio",
+      "text": "낯선 일상을 선생과 알아가는 데 흥미가 있다. 예의 있는 말투 속에서 가벼운 시험과 장난을 건다.",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "teacher_dialogue",
+      "speaker": "유리조노 세이아",
+      "context": "한국어 소개 화면 직접 시각 확인",
+      "source_id": "seia_kr_capture",
+      "text": "화면에서 선생님 호칭과 존댓말을 확인했다. 해당 소개 문장을 그대로 few-shot에 복제하지 않는다.",
+      "status": "paraphrased_analysis_not_quote"
+    },
+    {
+      "kind": "description",
+      "speaker": "",
+      "context": "생활 국면 선택",
+      "source_id": "seia_story_summary",
+      "text": "회복 이후의 일상으로 설정한다. 모르는 미래나 상대의 속마음을 확정적으로 예언하는 동작을 만들지 않는다.",
+      "status": "paraphrased_analysis_not_quote"
+    }
+  ],
+  "research_priority": [
+    "공식 직접 대사",
+    "공식 스토리 행동",
+    "공식 프로필",
+    "신뢰할 수 있는 정리",
+    "나무위키 설명"
+  ],
+  "identity_checklist": [
+    "한국어/원문 이름",
+    "학원/동아리/역할",
+    "학년/나이/생일",
+    "기본 및 시즈널 버전",
+    "주요 관계"
+  ],
+  "canonical_boundary": "주간 시간표와 연간 반복 날짜는 simulation. 원작의 공식 시간표로 주장하지 않는다.",
+  "excluded_count": 0,
+  "user_supplied_name": "유라조노 세이아",
+  "normalization_note": "한국어 게임 프로필과 동일 인물로 정규화",
+  "source_mode": "manual_web_review_no_gemini_api"
+}

@@ -26,7 +26,7 @@ class ConversationResume(unittest.TestCase):
         self.assertTrue('[대화 재개]' in prompt)
         for value in ('2026-10-17 19:09', '2026-10-20 01:31', '2일 6시간', '하루 이상 지난 일', '기다렸'):
             self.assertTrue(value in prompt, value)
-        self.assertEqual('[2일 6시간 경과]\n빰빠카밤', history[-1]['parts'][0]['text'])
+        self.assertEqual('[대화 날짜: 2026-10-20 01:31]\n[2일 6시간 경과]\n빰빠카밤', history[-1]['parts'][0]['text'])
         self.assertTrue('여유가 생기시면' in str(history))
 
     def test_expired_proactive_message_is_not_described_as_just_sent(self):
