@@ -135,5 +135,8 @@ def normalize_persona_messages(persona, messages, context_text=''):
                     text = expression.sub(stretch, text)
                 else:
                     text = re.sub(r'(?<!\w)' + re.escape(old) + r'(?!\w)', lambda _: new, text)
+        if persona.get('key') == 'neru' and not naming:
+            text = re.sub(r'(?<!\w)야[,，!！\s]*(?=선생(?:은|이|도)?(?:[^\w]|$))', '', text)
+            text = re.sub(r'(?<!\w)(선생(?:[,.!?，。！？…~]+\s*|\s+))선생은\s+', r'\1', text)
         return text
     return [transform_unquoted(text, normalize) for text in messages]

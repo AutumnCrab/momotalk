@@ -1,4 +1,4 @@
-> 수정 후에는 JSON 변경도 포함해 EXE를 빌드합니다. 프로젝트 작업 기준은 [AGENTS.md](AGENTS.md)를 확인하세요. API 키·개인 설정·대화 기록·실행 로그는 Git에 포함하지 않습니다.
+> Windows 실행본은 [최신 릴리스](https://github.com/AutumnCrab/momotalk/releases/latest)에서 내려받을 수 있습니다. ZIP 전체를 푼 뒤 `MomoTalk/MomoTalk.exe`를 실행하세요.
 
 # 모모톡 데스크톱 위젯 (MomoTalk Desktop Widget)
 
@@ -12,7 +12,7 @@
 ## 1. 준비물
 
 ### 그냥 쓰기만 할 경우 (exe)
-- Python 설치 필요 없음 — `dist/MomoTalk/MomoTalk.exe` 실행만 하면 됩니다.
+- Python 설치 필요 없음 — 릴리스 ZIP 전체를 푼 뒤 `MomoTalk/MomoTalk.exe`를 실행하면 됩니다.
 - **AI API 키** 하나는 미리 발급해두세요(둘 중 하나만 있으면 됨):
   - **Gemini** — https://aistudio.google.com/ 에서 무료로 발급. 발화 규칙(캐릭터 말투)을
     더 잘 지키는 편이라 추천합니다.
@@ -22,6 +22,9 @@
   연동 기능만 조용히 꺼질 뿐 나머지는 정상 동작합니다.
 
 ### 소스로 직접 돌릴 경우 (개발)
+
+코덱스에서 수정 작업을 이어받을 때는 [통합 작업 지침](CODEX_HANDOFF.md)을 먼저 확인합니다.
+
 1. 파이썬 설치 — https://www.python.org/downloads/ (설치 시 **Add Python to PATH** 체크)
 2. 이 폴더에서:
    ```

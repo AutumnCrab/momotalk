@@ -66,6 +66,8 @@ def register_policy(persona):
     teacher_terms = {'선생님', '선생', '주인님'}
     third_party_terms = {'할머니', '할아버지', '어머니', '아버지', '엄마', '아빠', '부모님', '교장선생님'}
     fragments = {persona.get('name', ''), '아', '앗', '어', '음', '저', '그', '네', '후후', '와아', '니하하', '그런데', '누구나'}
+    if persona.get('key') == 'neru':
+        fragments.add('요')  # The greeting "Yo", not the ending of a polite verb.
     if isinstance(terms, dict):
         for target, value in terms.items():
             values = {x for x in (value if isinstance(value, list) else [value]) if isinstance(x, str)}

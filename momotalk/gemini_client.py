@@ -23,6 +23,9 @@ CONFIG_PATH = os.path.join(BASE_DIR, "config.json")
 
 MAX_ATTEMPTS = 3       # DNS/연결 일시 오류 대비 재시도 횟수(맨 처음 시도 포함)
 RETRY_DELAY_SEC = 1.5
+REQUEST_TIMEOUT_MS = 15 * 1000
+# Three requests + backoff + one register repair fit below this UI deadline.
+REPLY_TIMEOUT_MS = 75 * 1000
 
 DEFAULT_MODEL = "gemini-3.1-flash-lite"
 DEFAULT_OPENAI_MODEL = "gpt-4o-mini"
@@ -233,12 +236,25 @@ class GeminiWorker(QThread):
         # DNS 조회 실패(getaddrinfo failed) 같은 순간적인 네트워크 오류는 재시도하면
         # 대부분 바로 풀린다 — 오류 종류를 세세히 가리지 않고 그냥 몇 번 더 시도한다.
         last_error = None
+        started = time.monotonic()
+
+        def log_stage(stage, attempt):
+            print("[API 처리]", self.char_key, "stage=" + stage, "attempt=" + str(attempt),
+                  "elapsed=%.2fs" % (time.monotonic() - started))
+
         for attempt in range(MAX_ATTEMPTS):
             try:
                 from google import genai
                 from google.genai import types
 
-                client = genai.Client(api_key=self.api_key)
+                client = genai.Client(
+                    api_key=self.api_key,
+                    http_options=types.HttpOptions(
+                        timeout=REQUEST_TIMEOUT_MS,
+                        retry_options=types.HttpRetryOptions(attempts=1),
+                    ),
+                )
+                log_stage("generate_start", attempt + 1)
                 response = client.models.generate_content(
                     model=self.model,
                     contents=self.contents,
@@ -248,6 +264,7 @@ class GeminiWorker(QThread):
                         temperature=0.9,
                     ),
                 )
+                log_stage("generate_complete", attempt + 1)
                 messages = parse_messages(getattr(response, "text", None))
                 if not messages:
                     self.failed.emit(self.char_key, "빈 응답")
@@ -255,23 +272,29 @@ class GeminiWorker(QThread):
                 messages = correct_student_messages(self.char_key, messages, context_text=getattr(self, '_context_text', ''))
 
                 def rewrite(prompt, contents):
+                    log_stage("repair_start", attempt + 1)
                     repaired = client.models.generate_content(
                         model=self.model, contents=contents,
                         config=types.GenerateContentConfig(
                             system_instruction=prompt, response_mime_type="application/json", temperature=0))
-                    return correct_student_messages(self.char_key, parse_messages(getattr(repaired, "text", None)),
-                                                    context_text=getattr(self, '_context_text', ''))
+                    corrected = correct_student_messages(self.char_key, parse_messages(getattr(repaired, "text", None)),
+                                                         context_text=getattr(self, '_context_text', ''))
+                    log_stage("repair_complete", attempt + 1)
+                    return corrected
 
                 try:
                     messages = enforce_register(self._register_policy, messages, rewrite)
                 except Exception:
                     # 교정 실패는 최초 생성 재시도 루프로 보내지 않는다(교정은 최대 한 번).
+                    log_stage("repair_failed", attempt + 1)
                     self.failed.emit(self.char_key, "REGISTER_CORRECTION_FAILED")
                     return
+                log_stage("complete", attempt + 1)
                 self.done.emit(self.char_key, messages)
                 return
             except Exception as e:
                 last_error = e
+                log_stage("request_failed:" + type(e).__name__, attempt + 1)
                 if attempt < MAX_ATTEMPTS - 1:
                     time.sleep(RETRY_DELAY_SEC)
         self.failed.emit(self.char_key, repr(last_error))

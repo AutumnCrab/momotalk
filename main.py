@@ -38,7 +38,7 @@ from momotalk.data_loader import load_characters
 from momotalk.scheduler import Scheduler
 from momotalk.icon_widget import MomoTalkIcon
 from momotalk.chat_window import ChatWindow
-from momotalk.gemini_client import GeminiWorker, load_config, correct_student_messages
+from momotalk.gemini_client import GeminiWorker, load_config, correct_student_messages, REPLY_TIMEOUT_MS
 from momotalk.openai_client import OpenAIWorker
 from momotalk.student_state import StudentStateMachine
 from momotalk import autostart
@@ -121,7 +121,7 @@ class MomoApp:
 
         # Gemini 답장 관련
         self._workers = []          # QThread 참조 보관(GC 방지)
-        self.GEMINI_TIMEOUT_MS = 25 * 1000   # 이 시간 안에 응답이 없으면 클라이언트 쪽에서 포기 처리
+        self.GEMINI_TIMEOUT_MS = REPLY_TIMEOUT_MS  # API 재시도와 말투 교정 한 번까지 기다린다.
         self._abandoned_workers = set()      # 타임아웃으로 포기한 워커(뒤늦게 응답 와도 무시하기 위함)
 
         # ── 학생별 동시성 상태(상태머신) ──

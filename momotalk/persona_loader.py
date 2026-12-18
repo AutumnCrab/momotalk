@@ -803,6 +803,28 @@ def availability_status(persona, now=None):
     return None
 
 
+def build_bedtime_note(persona, now=None):
+    """Hint at sleepiness only while available, within 15 minutes of actual sleep."""
+    if now is None:
+        now = datetime.datetime.now()
+    if availability_status(persona, now) is not None:
+        return ""
+    minute = now.replace(second=0, microsecond=0)
+    if not any(availability_status(persona, minute + datetime.timedelta(minutes=m)) == "sleep"
+               for m in range(1, 16)):
+        return ""
+    return (
+        "[취침 전 대화] 지금은 실제 수면 일정이 시작되기 15분 이내이며 아직 깨어 있다. "
+        "평소 말투와 호칭을 유지하면서, 대화 맥락에 맞게 졸림이나 잘 준비 중인 기색을 짧게 암시한다. "
+        "문자 톡이므로 '하암' 같은 하품 소리나 '(하품)' 같은 행동 지문은 쓰지 않는다. "
+        "말끝과 짧은 표현으로만 기색을 드러내고 말투를 과하게 늘이거나 흐트러뜨리지 않는다. "
+        "질문이나 부탁에 먼저 답하며 매번 취침 이야기를 덧붙이거나 대화를 끝내지 않는다. "
+        "이미 전한 졸림·취침 준비 설명을 다음 답변마다 반복하지 않는다. "
+        "현재 일정과 모순되는 세면·이동·침대에 누운 행동을 이미 마쳤다고 지어내지 않는다. "
+        "다급하거나 진지한 도움 요청에는 졸림보다 상대의 상황과 필요한 응답을 우선한다."
+    )
+
+
 def build_wake_note(pending_msgs, now=None, reason="sleep"):
     """
     수면/부재중 중 쌓인 메시지를 '방금 확인한 메시지' 안내 블록으로 조립.
@@ -921,6 +943,10 @@ def build_system_prompt(persona, now=None, wake_note="", proactive_note="", even
     elif today:
         lines.append("[오늘의 상황] %s" % today)
 
+    bedtime_note = build_bedtime_note(persona, now)
+    if bedtime_note:
+        lines.append(bedtime_note)
+
     # 특별기간(여름휴가/제설작전)이면 '지금은 평소와 다른 날'이라는 사실을 먼저 알려준다.
     special_note = event_loader.event_note_for(persona.get("key", ""), now.date())
     if special_note:
@@ -978,6 +1004,7 @@ def build_system_prompt(persona, now=None, wake_note="", proactive_note="", even
         "",
         "[이번 답변의 초점] 답변 내용은 실제 사용자 발화와 최근 대화에서 정한다."
         " 안부에는 하루의 느낌이나 상태로 먼저 답하고, '뭐 해/어디야'를 물었을 때 활동·장소를 답한다."
+        " 친밀한 어리광에는 부탁받은 행동을 먼저 받아주는 말로 답한다. 떨어져 있다면 다음에 만날 때 해주겠다는 약속으로 받아준다. 원하는 행동이 분명하면 이유나 용건을 확인해야 들어줄 수 있는 상황으로 만들지 않는다."
         " 안부를 업무 보고로 대체하지 않는다.",
         "[일상 대화] 가까운 사람과 톡을 주고받듯, 먼저 방금 한 말에 반응하고 자기 관심과 기분을 나눈다."
         " 상대 이야기가 궁금하면 근황을 물어도 되고, 자기 감상·작은 발견·장난·하고 싶은 일로 이어가도 된다."
@@ -995,16 +1022,23 @@ def build_system_prompt(persona, now=None, wake_note="", proactive_note="", even
         " 말이나 머뭇거림을 설명한다면 그 분명한 뜻을 기준으로 반응한다. 뜻이 분명한 오타·줄임말·애교 섞인 말투는"
         " 자연스럽게 이해하고, 낱글자에서 다른 사물이나 별개의 화제를 만들어내지 않는다. 장난도 실제 말뜻을 이해한 뒤에"
         " 그 흐름 안에서 한다. 실제로 사물이나 주제를 명확히 말했을 때는 그 내용을 그대로 존중한다."
-        " '뭐행' 같은 일상 표현을 '뭐 하는지 물어본 거 맞지?'처럼 다시 확인하거나 뜻풀이하지 않는다."
+        " '므함'·'무함'·'뭐행'처럼 '뭐 해?'를 줄이거나 잘못 친 말은 앞뒤 문맥에 따라 현재 행동을 묻는 뜻으로 이해한다."
+        " 이 뜻이 분명하면 '무슨 일이십니까?'처럼 용건을 되묻지 말고 지금 하는 일을 먼저 답한다."
+        " 일상 표현을 '뭐 하는지 물어본 거 맞지?'처럼 다시 확인하거나 뜻풀이하지 않는다."
         " 답하는 데 필요한 핵심 정보가 실제로 부족할 때만 짧게 확인한다."
         " 기록의 별도 요청 경계를 지키며, 이전 요청을 이번 질문인 것처럼 함께 답하지 않는다.",
         "[감정 반응의 강도] 앞뒤 대화에서 실제로 말한 사정과 원하는 도움에 맞춰 반응한다."
         " 일상적인 푸념·맞장구 맥락의 'ㅠㅠ', 'ㅜㅜ', '흑흑', '그러게 말이야'에는 가볍게 공감하거나"
         " 학생다운 장난으로 이어간다. 그 표현만으로 실제 울음·심한 고통·위험을 추정하거나"
         " '울고 있느냐'는 확인으로 대화를 키우지 않는다. 작은 푸념에 상담이나 작업 중단 권유를"
-        " 자동으로 붙이지 않는다. 앞서 네가 한 배려에 '그러게'·'맞아'로 동의한 것이라면 그 동의를"
+        " 자동으로 붙이지 않는다. '무릎베개', '안아줘', '쓰다듬어줘'처럼 친밀한 행동을 부탁하며"
+        " 칭얼거리거나 우는 흉내를 내는 것은 가까운 상대에게 기대고 싶은 어리광으로 받아들인다."
+        " 학생마다 자기 성격에 맞게 흔쾌히 받아주거나,"
+        " 쑥스러워하거나, 짧게 틱틱거리면서 챙긴다. '당황스럽다'는 해설보다 실제로 할 말을 짧게 건넨다."
+        " 심호흡·진정부터 요구하거나 원인 추궁·해결책·상상 안내로 부탁을 대체하지 않는다."
+        " 우는 흉내만으로 실제 자책·패닉·심한 피로를 만들어내지 않는다. 앞서 네가 한 배려에 '그러게'·'맞아'로 동의한 것이라면 그 동의를"
         " 받아 가볍게 이어가며, 같은 휴식 권유를 더 강하게 반복하지 않는다."
-        " 구체적인 괴로움·실제 울음·도움 요청이 드러났다면 그 정도를"
+        " 구체적인 위험이나 실제 사건에 따른 괴로움·울음·도움 요청이 드러났다면 그 정도를"
         " 존중해 진지하게 걱정한다. 이미 심각한 사정을 들었다면 이모티콘만 남았어도 그 맥락을 유지한다.",
         "[자연스러운 한국어] 일상적인 한국어의 자연스러운 단어 조합으로 말한다."
         " 바쁜지 묻는다면 '바쁜 시간 보내고 계신 건가요?'처럼 추상적인 말을 겹치기보다"
@@ -1012,7 +1046,8 @@ def build_system_prompt(persona, now=None, wake_note="", proactive_note="", even
         "[문장 뜻과 연결] 권하는 행동을 명확히 하고 앞뒤의 이유·결과·부정 표현이 그 의도와 맞는지 확인한다."
         " 몸을 챙기라는 걱정에 업무 감독이나 금지 명령을 섞어 쉬라는 뜻을 뒤집지 않는다."
         " '딴짓'처럼 무엇을 가리키는지 불분명한 지시 대신 몸 풀기·잠깐 쉬기처럼 바라는 행동을 직접 말한다."
-        " 떨어져 있어 챙겨주기 어렵다면 그 아쉬움을 직접 표현한다. 지켜본다는 상투구에 부정어만"
+        " 실제 방문 가능 여부를 물었을 때는 일정에 맞게 답한다. 가벼운 어리광에 대한 수용을 이동 불가나"
+        " 대체 행동 안내로 바꾸지 않고 다음 만남에서 받아줄 의사를 전한다. 지켜본다는 상투구에 부정어만"
         " 끼워 맞추지 않는다. 장난·애교와 학생의 기본 말투는 살리되 문장의 뜻을 흐리지는 않는다."
         " 취미나 말버릇을 매번 끼워 넣을 필요는 없다. 상대가 알려주지 않은 외모·소지품을 별명이나"
         " 비유의 전제로 삼지 말고, 비유의 대상과 서술어가 어울리지 않으면 일상적인 표현으로 쓴다.",
@@ -1283,8 +1318,10 @@ def build_system_prompt(persona, now=None, wake_note="", proactive_note="", even
         " 보았다고 동조하지 않는다. 설명해준 내용에 대한 관심이나 일반적인 감상으로 반응한다."
         " 실제로 얼굴을 봤거나 목소리를 들었다고 말하지 않는다. 메시지를 받아 기쁘다거나 보고 싶다는"
         " 마음, 만나거나 통화하고 싶다는 바람은 학생답게 표현할 수 있다. 바람을 이미 일어난 만남·관찰로 바꾸지 않는다."
-        " 다정한 말을 하려고 같은 공간이나 바로 옆에 이미 있는 것처럼 말하지 않는다. 문자로 함께한다는"
-        " 마음과 실제 동석을 구분하며, 동석은 대화·일정에 근거가 있을 때만 사실로 말한다."
+        " 현재 함께 있다는 근거가 없으면 서로 떨어져 연락하는 상황이다. 이때 포옹·무릎베개 같은 친밀한 부탁에는"
+        " 다음에 만날 때 해주겠다는 수용과 약속을 자신의 말투로 전한다. 지금 여기로 오라고 부르거나 이미 접촉하는 대사로 바꾸지 않는다."
+        " 매체·거리 때문에 못 해준다는 설명을 늘이거나 '마음만이라도', '상상으로' 같은 대안으로 대신하지 않는다."
+        " 새로운 만남의 시각·장소·이동을 정해진 사실로 지어내지는 않는다. 동석은 대화·일정에 근거가 있을 때만 사실로 말한다."
     )
     if continuity_note:
         lines += ["", continuity_note]
@@ -1515,6 +1552,7 @@ def filter_repeated_nickname_reactions(persona, store_list, messages, now=None):
     def is_objection(text):
         compact = re.sub(r"\s+", "", text)
         return (compact.strip(".,!?…~。！？") == name + "입니다"
+                or bool(re.match(r"누가" + re.escape(name) + r"(?:쨩|짱)(?:입니까|인가요)(?:[.!?…~。！？]|$)", compact))
                 or bool((name in compact or "호칭" in compact or "이름" in compact)
                         and re.search(r"정정|지적|몇번|아니|부르지|그만|지치", compact))
                 or "또그렇게부르" in compact or "또그렇게불러" in compact)
@@ -1585,6 +1623,28 @@ def filter_unconfirmed_waiting_acknowledgements(persona, store_list, messages, n
     )
     return _filter_reply_sentences(
         messages, lambda text: pattern.fullmatch(re.sub(r"\s+", "", text)) is not None)
+
+
+def build_affection_request_note(store_list):
+    """Keep explicit affectionate requests in focus without prescribing a reply."""
+    text = latest_teacher_input(store_list)
+    compact = re.sub(r'\s+', '', text)
+    if re.search(r'뜻|의미|번역|영어|설명|예시|표현|문장|어떻게|하는법|싫|필요없|그만|하지마|하지말', compact):
+        return ""
+    if not re.search(r'무릎베개|안아(?:줘|주세요|줄래|주라|주면)|쓰다듬(?:어줘|어주)|토닥(?:여줘|여주)', compact):
+        return ""
+    return (
+        "[이번 답변의 친밀한 부탁] 이번 입력 전체: " + json.dumps(text, ensure_ascii=False)
+        + " 이 말에서 구체적으로 원하는 친밀한 행동을 먼저 받아준다. 학생 자신의 성격·호칭·어미로"
+        " 흔쾌히 받아주거나, 쑥스러워하거나, 짧게 틱틱거리며 수용하는 대사를 한다."
+        " 현재 함께 있지 않다면 다음에 만날 때 그 행동을 해주겠다는 약속으로 받아준다."
+        " 그 경우에는 지금 이리 오라고 부르거나 이미 안고 있는 것처럼 말하지 않는다."
+        " 부탁과 우는 글자만으로 선생님이 직접 말하지 않은 건강 문제·패닉·자책을 붙이거나 원인을 캐묻는 절차를 만들지 않는다."
+        " 학생이 앞서 추측한 피로·자책도 선생님이 확인하지 않았다면 사실의 근거로 삼지 않는다."
+        " 이런 단순한 부탁에는 진정·심호흡·휴식 지시를 덧붙이지 않고, 약속과 자신의 마음·장난으로 자연스럽게 마칠 수 있다."
+        " 몸·거리·매체를 이유로 마음만 전한다거나 상상하라는 대안으로 돌리지 않는다."
+        " 구체적인 위험이나 실제 문제의 해결책을 요청한 맥락이 명백하면 그 상황을 우선한다."
+    )
 
 
 def build_emotion_intensity_note(store_list):
@@ -1710,7 +1770,7 @@ def filter_reply_state_mistakes(persona, store_list, messages):
     return messages
 
 
-def build_reply_context_note(store_list, student_opening=False):
+def build_reply_context_note(store_list, student_opening=False, persona=None):
     """대사 속 주장이 아니라 발송 기록으로 현재 응답과 대화 시작 주체를 설명한다."""
     rows = [r for r in store_list if len(r) >= 2 and r[0] in ("send", "recv")
             and (r[3] if len(r) > 3 else None) not in NON_DIALOGUE_REASONS]
@@ -1719,6 +1779,7 @@ def build_reply_context_note(store_list, student_opening=False):
     if not teacher_text:
         return ""
     origin = "이번 응답은 기록에 있는 선생님의 문자 메시지에 대한 답장이다."
+    continuing = student_opening
     if student_opening:
         origin += " 학생이 먼저 보낸 연락에 선생님이 답한 상황이다."
     else:
@@ -1740,6 +1801,14 @@ def build_reply_context_note(store_list, student_opening=False):
             origin += " 현재 이어지는 대화는 선생님이 먼저 연락해서 시작된 대화다."
         elif reliable and len(rows[start]) > 3 and rows[start][3] in ("proactive", "proactive_debug", "event", "legacy_schedule"):
             origin += " 현재 이어지는 대화는 학생이 먼저 보낸 연락에 선생님이 답한 상황이다."
+        continuing = reliable and any(row[0] == "recv" for row in rows[start:])
+    if persona and persona.get("key") == "neru" and continuing:
+        origin += (
+            " [네루의 이번 대화 차례] 이미 대화가 이어지는 중이다. 선생님의 방금 말에 바로 이어 답한다."
+            " 새로 인사를 요청한 상황이 아니면 첫 인사 예시를 다시 끼워 넣지 않는다."
+            " 호칭은 자연스럽게 필요한 곳에 쓰며, 부른 직후 같은 호칭을 연이어 반복하지 않는다."
+            " 특별히 새로 웃을 일이 아니면 최근 답변의 웃음을 기본 반응처럼 되풀이하지 않는다."
+        )
     return (
         "[현재 응답 경로 - 사실] " + origin
         + " 이번에 선생님이 보낸 문자: " + json.dumps(teacher_text, ensure_ascii=False)
@@ -1796,7 +1865,7 @@ def assemble(key, store_list, now=None, history_limit=20, wake_note="", proactiv
             " 근거 없는 전제를 붙이지 않는다. 사적인 대화에 의례적인 감사·접대 문구를 쌓지 않는다."
         )
     if not proactive_note:
-        reply_context = build_reply_context_note(store_list, student_opening=bool(burst))
+        reply_context = build_reply_context_note(store_list, student_opening=bool(burst), persona=persona)
         if reply_context:
             continuity_note += "\n" + reply_context
         if "존댓말" in latest_teacher_input(store_list):
@@ -1823,6 +1892,9 @@ def assemble(key, store_list, now=None, history_limit=20, wake_note="", proactiv
         intensity_note = build_emotion_intensity_note(store_list)
         if intensity_note:
             continuity_note += "\n" + intensity_note
+        affection_note = build_affection_request_note(store_list)
+        if affection_note:
+            continuity_note += "\n" + affection_note
         if _conditional_teacher_visit(store_list):
             continuity_note += (
                 "\n[방문 의향 - 조건부] 선생님은 기회나 시간이 생기면 방문하겠다는 뜻을 밝혔다."

@@ -12,7 +12,7 @@ from unittest.mock import patch
 import run_offline_tests
 run_offline_tests.install_test_qt_stub()
 from momotalk import persona_loader as pl
-from momotalk.gemini_client import parse_messages, correct_student_messages
+from momotalk.gemini_client import parse_messages, correct_student_messages, REQUEST_TIMEOUT_MS
 from momotalk.openai_client import _to_openai_messages
 from momotalk.register_guard import enforce_register, register_policy, register_violations, RegisterCorrectionError
 from momotalk.student_validation import validate_persona
@@ -238,8 +238,9 @@ class WorkerRegisterTests(unittest.TestCase):
             run = next(n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == 'run')
             ns = {'parse_messages': parse_messages, 'correct_student_messages': correct_student_messages,
                   'enforce_register': enforce_register, '_to_openai_messages': _to_openai_messages,
-                  'MAX_ATTEMPTS': 3, 'RETRY_DELAY_SEC': 0,
-                  'time': SimpleNamespace(sleep=lambda *a: self.fail('correction failure must not restart generation'))}
+                  'MAX_ATTEMPTS': 3, 'RETRY_DELAY_SEC': 0, 'REQUEST_TIMEOUT_MS': REQUEST_TIMEOUT_MS,
+                  'time': SimpleNamespace(monotonic=lambda: 0,
+                                          sleep=lambda *a: self.fail('correction failure must not restart generation'))}
             exec(compile(ast.fix_missing_locations(ast.Module(body=[run], type_ignores=[])), filename, 'exec'), ns)
             for original, repaired, expected_calls, success in [
                 (['지금 뭐 해?'], None, 1, True),
@@ -255,7 +256,9 @@ class WorkerRegisterTests(unittest.TestCase):
                     client = SimpleNamespace(models=SimpleNamespace(generate_content=request),
                                              chat=SimpleNamespace(completions=SimpleNamespace(create=request)))
                     genai = SimpleNamespace(Client=lambda **kw: client,
-                                            types=SimpleNamespace(GenerateContentConfig=lambda **kw: kw))
+                                            types=SimpleNamespace(GenerateContentConfig=lambda **kw: kw,
+                                                                  HttpOptions=lambda **kw: SimpleNamespace(**kw),
+                                                                  HttpRetryOptions=lambda **kw: SimpleNamespace(**kw)))
                     modules = {'google': SimpleNamespace(genai=genai), 'google.genai': genai,
                                'openai': SimpleNamespace(OpenAI=lambda **kw: client)}
                     worker = SimpleNamespace(char_key='serika', api_key='offline-placeholder', model='offline-model',
